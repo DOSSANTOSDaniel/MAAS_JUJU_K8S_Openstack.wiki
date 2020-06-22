@@ -63,10 +63,8 @@ juju ssh kubernetes-master/0
 ## Affiche le login pour se connecter
 vim config
 
--------------
 password: h62h7ocCRW2nzVyH8SuXKZNKbm8K8TFb
     username: admin
--------------
 
 juju status
 
