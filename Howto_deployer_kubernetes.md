@@ -1,6 +1,6 @@
-# Deployer Kubernetes
+# Déployer Kubernetes
 
-Demarrage de JUJU controller sur MAAS.
+Démarrage de JUJU controller sur MAAS.
 
 Affiche les controllers de juju.
 
@@ -15,11 +15,11 @@ charm pull cs:bundle/canonical-kubernetes ~/canonical-kubernetes
 
 cd canonical-kubernetes/
 
-Deployer Kubernetes
+Déployer Kubernetes
 
 `juju deploy ./bundle.yaml`
 
-Afficher l'avancement du deploiement
+Afficher l'avancement du déploiement
 
 `juju status`
 
@@ -35,11 +35,11 @@ Connection sur un marter du cluster Kubernetes
 
 `juju ssh kubernetes-master/0`
 
-Informations sur le clusteur Kubernetes
+Informations sur le cluster Kubernetes
 
 `kubectl cluster-info`
 
-Afficker l'état du proxy de Kubernetes
+Afficher l'état du proxy de Kubernetes
 
 `kubectl proxy`
 
@@ -53,18 +53,15 @@ Connexion sur la machine kubernetes-master/0
 
 `juju ssh kubernetes-master/0`
 
-Affiche le login pour se connecter 
+Affiche le login pour se connecter
 
-`vim config` 
+`vim config`
 
-`-------------`
 `password: h62h7ocCRW2nzVyH8SuXKZNKbm8K8TFb`
-    `username: admin`
-`-------------`
+`username: admin`
 
 `juju status`
 
 Connexion sur le dashboard de kubernetes
 https://192.168.1.207/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
  **( Ip de kubeapi-load-balancer )**
-
