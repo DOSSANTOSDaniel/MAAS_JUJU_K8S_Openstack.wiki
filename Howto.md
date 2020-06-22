@@ -1,106 +1,67 @@
-Proxmox turnkey
-JUJU charms
+# Howto
 
-Ussuri nouvelle version de openstack
-
-JAAS juju as a service
-
-Un bundle c'est la combinaison de plusieurs charms pour créer un service donnée
-
-Juju (models)------> bundle
-
-etcd = armor
-
-########################{#######
-
-Flannel  SDN sur kubernetes
-
-Cloud init approvisionner les machines
-
-Juju permet de déployer des CAAS
-
-################################
-
-Connexion sur une machine
+## Connexion sur une machine
 juju ssh  kubernetes-master/0
-
-
-Information sur le cluster kubernetes
+## Information sur le cluster kubernetes
 kubectl cluster-info
-
-Information de connexion au dashboard
+## Information de connexion au dashboard
 kubectl proxy
-
-Affiche:
+## Affiche:
 les nodes (c'est les masters)
 kubectl get nodes
-
 les pods
 kubectl get pods
-
 Les services
 kubectl get services
-
-
-affiche les controllers de juju
+## Affiche les controllers de juju
 juju controllers
- 
- affiche les models
+##  Affiche les models
 juju models
 
+## Changer de model
+juju switch controller (de kubernetes vers controller)
+juju switch kubernetes (de controller vers kubernetes)
 
-changer de model
-juju switch controller
-juju switch kubernetes
+***
 
-
-########################################
-
-Destruction d'un model
+## Destruction d'un model
 juju destroy-model kubernetes --force
 rm -rf canonical-kubernetes/
 
-Création d'un model
+## Création d'un model
 juju add-model kubernetes
 
-Ajouter un bundle
+## Ajouter un bundle
 charm pull cs:bundle/canonical-kubernetes ~/canonical-kubernetes
 cd canonical-kubernetes/
 ls
 
-déployer le caas
+## Déployer le caas
 juju deploy ./bundle.yaml
 
-voir le statut
+## voir le statut de juju (voir l'avancée du déploiement)
 juju status
-
-En temps réel
+En temps réel:
 watch -c juju status --color
 
-##############################################
+***
 
-############ En LOCAL
+## En LOCAL
 mkdir -p ~/.kube
-
-transfert du fichier config vers la machine kubernetes-master/0
+## Transfert du fichier config vers la machine kubernetes-master/0
 juju scp kubernetes-master/0:config ~/.kube/config
-
-installation de kubectl
+## Installation de kubectl
 sudo snap install kubectl --classic
-
-information sur le cluster
+## Information sur le cluster
 kubectl cluster-info
 
-affiche l'adresse ip du dashboard
+## Affiche l'adresse ip du dashboard kubernetes
 kubectl proxy
-
-configuration du dashboard
+## Configuration du dashboard
 juju config kubernetes-master dashboard-auth='basic'
-
-connexion sur la machine kubernetes-master/0
+## Connexion sur la machine kubernetes-master/0
 juju ssh kubernetes-master/0
-
-affiche le login pour se connecter
+## Affiche le login pour se connecter
 vim config
 
 -------------
@@ -110,7 +71,7 @@ password: h62h7ocCRW2nzVyH8SuXKZNKbm8K8TFb
 
 juju status
 
-connexion sur le dashboard de kubernetes
+## Connexion sur le dashboard de kubernetes
 https://192.168.1.207/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
  ( Ip de kubeapi-load-balancer )
  
@@ -121,8 +82,9 @@ kubectl create -f example.yaml
 kubectl get pods
 kubectl get services
 
-#########################
-Interfaces web
+***
+
+# Interfaces web
 
 JUJU
 https://tychecloud.wf:17070/dashboard/models
@@ -130,8 +92,9 @@ https://tychecloud.wf:17070/dashboard/models
 kubernetes
 https://tychecloud.wf/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/node?namespace=default
 
-############################
-sites web
+***
+
+# Sites web utilisés 
 ----------
 https://ubuntu.com/blog/ovhcloud-drives-flash-storage-strategy-with-lxd
 
