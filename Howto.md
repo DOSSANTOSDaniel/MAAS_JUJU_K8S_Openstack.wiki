@@ -6,12 +6,11 @@ juju ssh  kubernetes-master/0
 kubectl cluster-info
 ## Information de connexion au dashboard
 kubectl proxy
-## Affiche:
-les nodes (c'est les masters)
+## Afficher les nodes (c'est les masters)
 kubectl get nodes
-les pods
+## Afficher les pods
 kubectl get pods
-Les services
+## Afficher Les services
 kubectl get services
 ## Affiche les controllers de juju
 juju controllers
