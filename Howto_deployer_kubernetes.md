@@ -39,5 +39,32 @@ Informations sur le clusteur Kubernetes
 
 `kubectl cluster-info`
 
+Afficker l'état du proxy de Kubernetes
 
+`kubectl proxy`
+
+`exit`
+
+Configuration du dashboard
+
+`juju config kubernetes-master dashboard-auth='basic'`
+
+Connexion sur la machine kubernetes-master/0
+
+`juju ssh kubernetes-master/0`
+
+Affiche le login pour se connecter 
+
+`vim config` 
+
+`-------------`
+`password: h62h7ocCRW2nzVyH8SuXKZNKbm8K8TFb`
+    `username: admin`
+`-------------`
+
+`juju status`
+
+Connexion sur le dashboard de kubernetes
+https://192.168.1.207/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
+ **( Ip de kubeapi-load-balancer )**
 
