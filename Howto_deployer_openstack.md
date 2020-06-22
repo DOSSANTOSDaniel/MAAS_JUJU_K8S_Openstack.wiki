@@ -1,6 +1,6 @@
-# Deployer Openstack
+# Déployer Openstack
 
-Demarrage de JUJU controller sur MAAS.
+Démarrage de JUJU controller sur MAAS.
 
 Affiche les controllers de juju.
 
@@ -24,11 +24,11 @@ Modifier le nom de l'interface réseau sur le fichier bundle.yaml
 
 `vim bundle.yaml`
 
-Deployer Openstack
+Déployer Openstack
 
 `juju deploy ./bundle.yaml`
 
-Afficher l'avancement du deploiement
+Afficher l'avancement du déploiement
 
 `juju status`
 
