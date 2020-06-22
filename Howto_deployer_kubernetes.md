@@ -65,3 +65,5 @@ Affiche le login pour se connecter
 Connexion sur le dashboard de kubernetes
 https://192.168.1.207/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
  **( Ip de kubeapi-load-balancer )**
+
+![Login kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/ksnip_20200622-200144.png)
