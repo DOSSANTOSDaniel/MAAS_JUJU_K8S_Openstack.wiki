@@ -1,6 +1,6 @@
 # Supprimer un model
 
-Exemple avec un deploiement de kubernetes
+Exemple avec un déploiement de kubernetes
 
 `juju destroy-model kubernetes --force`
 
