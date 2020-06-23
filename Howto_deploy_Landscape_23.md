@@ -37,7 +37,9 @@ Déployer Landscape
 `juju deploy ./bundle.yaml`
 
 ---
- 
+
+# A faire !
+
  juju status haproxy
  https://ip-haproxy
  juju add-model landscape
