@@ -10,4 +10,4 @@ Maintenant on peut utiliser les flèches pour se déplacer.
 
 Pour quitter le mode copy il faut appuyer sur le bouton espace.
 
-Source ---> https://stackoverflow.com/questions/18489216/how-to-scroll-up-and-down-in-sliced-screen-terminal
+_Source ---> https://stackoverflow.com/questions/18489216/how-to-scroll-up-and-down-in-sliced-screen-terminal_
