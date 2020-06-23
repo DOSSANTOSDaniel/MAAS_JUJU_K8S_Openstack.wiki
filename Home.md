@@ -1,7 +1,5 @@
 # Wiki TP
 
-* [Home](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki)
-
 * [Cours_22_06_2020](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22_06_2020)
 
 * [Howto_22_06_2020](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_22_06_2020)
