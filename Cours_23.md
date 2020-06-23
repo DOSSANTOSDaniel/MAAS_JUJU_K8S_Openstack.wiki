@@ -25,3 +25,22 @@ sudo ceph -w
 Voir si le cluster répond
 
 `sudo ceph health`
+
+Sans CephFS pas de haute disponibilitée.
+
+Block storage sur Openstack c'est Cinder et c'est compatible S3 (Amazon).
+
+Le projet qui permet de faire tourner Kubernettes sur une seule machine est Minikube.
+
+Le cloud hybride c'est la combinaison d'un cloud publique et un cloud privé sur plusieurs régions.
+
+Il faut obligatoirement une deuxième carte réseau pourpouvoir déployer Openstack
+
+Load balancer sur Openstack -----> Octavia
+
+# A faire / a voir
+
+object storage
+block storage
+Chaque image a son propre disque
+Vault
