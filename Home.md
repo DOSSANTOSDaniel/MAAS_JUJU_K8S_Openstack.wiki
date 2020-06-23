@@ -1,6 +1,5 @@
 # Wiki TP
-![logo](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/opensource.png)
-[logo](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/opensource.png)
+
 [Home](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki)
 ***
 [Cours_22_06_2020](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22_06_2020)
