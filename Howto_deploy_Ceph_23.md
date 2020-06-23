@@ -15,13 +15,15 @@ Déployer
 
 ` juju deploy ./bundle.yaml`
  
-Installation de mgr sur chaque minitor
+Installation de mgr sur chaque mon
 
 `sudo apt -y install ceph-mgr-dashboard`
 
 ## Interface web mgr
 
-Identifier la machine qui contient le mgr puis se connecter dessus.
+Identifier la machine qui contient le mgr puis se connecter dessus, on obtient cette information avec la commande 
+
+`sudo ceph -s`
 
 Activer l'interface web mgr
 
