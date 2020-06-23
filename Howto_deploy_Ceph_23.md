@@ -19,7 +19,7 @@ Voir l'avancée du deploiement
 
 `juju status`
 
-![]()
+![juju_status_ceph](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/juju_status_ceph.png)
  
 Installation de mgr sur chaque mon
 
@@ -56,13 +56,13 @@ Résultat:
 
 `{"username": "moula", "password": "$2b$12$ywniePj8S/rgIHn/LlTfz.FEqoCHh6Yyh1tQi3Y5bDJJXc/z2AK/6", "roles": ["administrator"], "name": null, "email": null, "lastUpdate": 1592904033, "enabled": true, "pwdExpirationDate": null, "pwdUpdateRequired": false}`
 
-Se connecter sur l-interface web
+Se connecter sur l'interface web
 
 **Identifier l'adresse ip du leader !!!!!!**
 
 https://tychecloud.wf:8443/#/login
 
-
+![ceph_dashboard](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_dashboard.png)
 
 ## Ajout d'un nouveau OSD
 
