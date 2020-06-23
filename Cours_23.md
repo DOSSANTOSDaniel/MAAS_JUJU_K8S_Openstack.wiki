@@ -40,7 +40,9 @@ Load balancer sur Openstack -----> Octavia
 
 # A faire / a voir
 
+```
 object storage
 block storage
 Chaque image a son propre disque
 Vault
+```
