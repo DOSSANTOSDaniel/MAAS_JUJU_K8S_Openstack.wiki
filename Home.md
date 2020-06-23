@@ -13,3 +13,11 @@
     * [Howto_remove_model](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_remove_model_22)
 
 * **23_06_2020**
+
+    * [Cours](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_23)
+
+    * [Howto_add_machine_with_JUJU](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_add_machine_with_JUJU_23)
+
+    * [Howto_deploy_Ceph](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Ceph_23)
+
+    * [Howto_deploy_Landscape](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Landscape_23)
