@@ -21,3 +21,7 @@
     * [Howto_deploy_Ceph](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Ceph_23)
 
     * [Howto_deploy_Landscape](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Landscape_23)
+
+* **24_06_2020**
+
+* **25_06_2020**
