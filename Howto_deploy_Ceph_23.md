@@ -14,6 +14,12 @@ cd ceph-base/
 Déployer
 
 ` juju deploy ./bundle.yaml`
+
+Voir l'avancée du deploiement
+
+`juju status`
+
+![]()
  
 Installation de mgr sur chaque mon
 
