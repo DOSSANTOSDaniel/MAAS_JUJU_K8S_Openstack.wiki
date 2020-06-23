@@ -24,6 +24,8 @@
 
     * [Howto_Scroll_inside_Screen](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_Scroll_inside_Screen_23)
 
+    * [Howto_deploy_Openstack](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_23)
+
 * **24_06_2020**
 
 * **25_06_2020**
