@@ -1,8 +1,10 @@
 # Wiki TP
 
-* [Cours_22_06_2020](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22_06_2020)
+- **22_06_2020**
 
-* [Howto_22_06_2020](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_22_06_2020)
+* [Cours](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22_06_2020)
+
+* [Howto](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_22_06_2020)
 
 * [Howto_deployer_kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deployer_kubernetes)
 
