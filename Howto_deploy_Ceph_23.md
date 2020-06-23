@@ -60,6 +60,10 @@ Se connecter sur l'interface web
 
 **Identifier l'adresse ip du leader !!!!!!**
 
+`sudo ceph -s`
+
+![ceph_cluster](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_cluster.png)
+
 https://tychecloud.wf:8443/#/login
 
 ![ceph_dashboard](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_dashboard.png)
