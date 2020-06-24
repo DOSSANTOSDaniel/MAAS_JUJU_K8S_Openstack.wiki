@@ -1,0 +1,6 @@
+# Notes
+
+Le projet ceilometer est un service qui permet de collecter des métriques sur les composants d'openstack, par la suite avec ces données on peut faire un suivie de facturations pour un client on peut par exemple créer des graphes …
+
+Le projet Octavia apporte l’équilibrage de charges à Openstack.(comme Haproxy)
+
