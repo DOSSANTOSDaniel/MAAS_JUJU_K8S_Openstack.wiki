@@ -44,13 +44,9 @@ juju status
 
 A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
-Se connecter sur vault quand on voit me message "vault need initialized"
+Se connecter sur vault quand on voit le message "vault need initialized"
 
 `juju ssh vault/0 `
-
-ip a
-
-export vault-addr="
 
 Déceler les clés
 
@@ -77,11 +73,15 @@ To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 ```
 
-Récupérer l'adresse ip
+Récupérer l'adresse ip de la machine vault
 
 `ip a`
 
+
+
 `export VAULT_ADDR="http://192.168.1.238:8200"`
+
+
 
 ```
 vault operator init -key-shares=5 -key-threshold=3
@@ -105,6 +105,10 @@ It is possible to generate new unseal keys, provided you have a quorum of
 existing unseal keys shares. See "vault operator rekey" for more information.
 
 ```
+
+Bien sauvegarder les différentes clés
+
+Déceler les certificats pour les 3
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault operator unseal jOiiYt5L8DK8BK2q9zK8kLdAeMI8OTSwXQhVj8CRnUdj
@@ -145,7 +149,10 @@ Cluster ID      d98d919b-f104-e9a9-fcfb-fdb1e699782b
 HA Enabled      false
 ```
 
+
 `export VAULT_TOKEN=s.ZyyiBs2eSyzU84H0dzmQ1Bgs`
+
+
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault token create -ttl=10m
@@ -164,6 +171,7 @@ Quitter la machine vault/o
 
 `exit`
 
+avec le dernier token
 ```
 moula@maas-home-lab:~/openstack-base1$ juju run-action --wait vault/leader authorize-charm token=s.BCPlQ336tW4IKla4tcjEXYZ5
 unit-vault-0:
@@ -225,6 +233,36 @@ unit-vault-0:
 
 Maintenant Vault va pouvoir dispatcher les certificats sur les différents services.
 
+Récupération des identifiants du Dashboard Horizon
+
+`env | grep OS_`
+
+`echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"`
+
+Connection sur l'interface web
+
+![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Openstack_web.png)
+
+## Installation du client Openstack
+
+Installation a faire sur la machine MAAS
+
+`sudo snap install openstackclients --classic`
+
+Mettre à jour vers la version edge
+
+`sudo snap refresh openstackclients --edge`
+
+source openrc
+
+Récupération des identifiants
+
+env | grep OS_
+
+juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
+
+http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
+
 ## Configuration d'Octavia
 
 Création des certificats
@@ -272,5 +310,152 @@ Configuer les sources du cloud openstack  avec octavia
 
 `juju run-action --wait octavia/0 configure-resources`
 
+# A faire
 
+```
+************* AVOIR LES INFOS DU DASHBOARD OPENSATCK  *************** 
+
+juju status openstack-dashboard
+source ~/openstack-base1/openrc
+echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"
+http:IP/horizon 
+juju ssh openstack-dashboard/0
+
+####### openstack image list
+
+During deployment the Juju glance-simplestreams charm should have added a few default disk images in addition to the Amphora image used by Octavia. 
+To verify that these images were created run the following;
+
+$openstack image list
+
++--------------------------------------+-----------------------------------------------------------------+--------+
+| ID                                   | Name                                                            | Status |
++--------------------------------------+-----------------------------------------------------------------+--------+
+| ec09b0e4-cd63-4c9f-87c2-3faadfa9d21e | amphora-haproxy-x86_64-ubuntu-18.04-20200519.1                  | active |
+| 2fac2e9b-995b-441a-b268-f928e924df8e | auto-sync/ubuntu-bionic-18.04-amd64-server-20200519.1-disk1.img | active |
+| c648d2e4-d093-4d98-a636-81407e52eba3 | auto-sync/ubuntu-trusty-14.04-amd64-server-20191107-disk1.img   | active |
+| a9ede5d1-612b-4894-9270-c49ebe8dcd43 | auto-sync/ubuntu-xenial-16.04-amd64-server-20200522-disk1.img   | active |
+               
+
+############### Rajouter Image #################
+
+curl https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img | \
+    openstack image create --public --container-format=bare \
+        --disk-format=qcow2 focal
+
+curl https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img | \
+    openstack image create --public --container-format=bare \
+        --disk-format=qcow2 bionic
+
+curl http://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2 | \
+    openstack image create --public --container-format=bare \
+       --disk-format=qcow2 centos7
+
+curl https://fr2.rpmfind.net/linux/fedora/linux/releases/32/Cloud/x86_64/images/Fedora-Cloud-Base-32-1.6.x86_64.qcow2 | \
+    openstack image create --public --container-format=bare \
+    --disk-format=qcow2 fedora32
+        
+Pour verifier : 
+
+$openstack image list
+
+On verra bionic,  focal,  centos7 et fedora32 en plus 
+
+--------------------------------------+-----------------------------------------------------------------+--------+
+| ID                                   | Name                                                            | Status |
++--------------------------------------+-----------------------------------------------------------------+--------+
+| ec09b0e4-cd63-4c9f-87c2-3faadfa9d21e | amphora-haproxy-x86_64-ubuntu-18.04-20200519.1                  | active |
+| 2fac2e9b-995b-441a-b268-f928e924df8e | auto-sync/ubuntu-bionic-18.04-amd64-server-20200519.1-disk1.img | active |
+| c648d2e4-d093-4d98-a636-81407e52eba3 | auto-sync/ubuntu-trusty-14.04-amd64-server-20191107-disk1.img   | active |
+| a9ede5d1-612b-4894-9270-c49ebe8dcd43 | auto-sync/ubuntu-xenial-16.04-amd64-server-20200522-disk1.img   | active |
+| b3ddeeef-c04e-4b69-80cc-5061fd6bffbc | bionic                                                          | active |
+| 2a34d0ae-1005-4f55-b882-5188f6a4079f | centos7                                                         | active |
+| 6828c8fd-f7f4-4f10-87ed-504ac2ab9ea6 | fedora32                                                        | active |
+| 03462a00-75c6-489d-a0a5-236e0e7127e6 | focal                                                           | active |
++--------------------------------------+-----------------------------------------------------------------+--------+
+
+############## Add Flavors #############
+
+openstack flavor create --ram 1024 --disk 10 m1.small
+
+openstack flavor create --vcpus 2 --ram 2048 --disk 20 m1.medium
+
+openstack flavor create --vcpus 4 --ram 4096 --disk 40 m1.large
+
+openstack flavor list 
+
+--------------------------------------+-----------+------+------+-----------+-------+-----------+
+| ID                                   | Name      |  RAM | Disk | Ephemeral | VCPUs | Is Public |
++--------------------------------------+-----------+------+------+-----------+-------+-----------+
+| 9eb5dcc8-3a43-43e9-b3ac-da2987a9f03f | m1.small  | 1024 |   10 |         0 |     1 | True      |
+| ac14575f-d24c-461e-a910-995c19a49d30 | m1.medium | 2048 |   20 |         0 |     2 | True      |
+| e55541f7-9a82-4dec-ae06-84517c620327 | m1.large  | 4096 |   40 |         0 |     4 | True      |
++--------------------------------------+-----------+------+------+-----------+-------+-----------+
+
+
+############# Add Networks and Subnets ################
+
+**** Créer deux réseaux : un externet et un autre interne 
+
+$openstack network create ext_net --share --external --provider-network-type flat --provider-physical-network physnet1
+
+$openstack subnet create ext_subnet --no-dhcp --allocation-pool start=192.168.10.101,end=192.168.10.254 \
+    --subnet-range 192.168.10.0/24 --gateway 192.168.10.1 --dns-nameserver 192.168.10.1 --network ext_net
+   
+$openstack subnet create ext_subnet --no-dhcp --allocation-pool start=192.168.1.101,end=192.168.1.254 \
+    --subnet-range 192.168.1.0/24 --gateway 192.168.1.254 --dns-nameserver 192.168.1.254 --network ext_net
+    
+
+**** Créer le réseau interne 
+
+$openstack network create int_net
+
+$openstack subnet create int_subnet --allocation-pool start=10.0.0.11,end=10.0.0.254 \
+    --subnet-range 10.0.0.0/24 --gateway 10.0.0.1 --dns-nameserver 192.168.10.1 --network int_net
+
+$openstack network list
+
+$openstack subnet list
+
+openstack network create --help
+
+############## Add a Router ###################
+
+
+
+
+        
+##############  SCALLING :  ##################      
+********* To horizontally scale Nova Compute:
+
+ juju add-unit nova-compute # Add one more unit
+juju add-unit -n5 nova-compute # Add 5 more units
+
+******** To horizontally scale Neutron Gateway:
+juju add-unit neutron-gateway # Add one more unit
+juju add-unit -n2 neutron-gateway # Add 2 more unitsa
+
+************** To horizontally scale Ceph:
+
+juju add-unit ceph-osd # Add one more unit
+juju add-unit -n50 ceph-osd # add 50 more units
+
+
+************* Ceph can be scaled alongside Nova Compute or Neutron Gateway by adding units using the --to option:
+
+juju add-unit --to <machine-id-of-compute-service> ceph-osd
+
+
+
+
+
+
+******* Déployer l'image AMPHORA : 
+juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
+
+
+*** ocatvia error : 
+
+$juju resolved   octavia/0
+```
 
