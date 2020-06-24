@@ -29,7 +29,7 @@ Afficher l'avancement du déploiement
 
 `watch -cd -n 1 juju status --color`
 
-A un momment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
+A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
 Se connecter sur vault
 
@@ -60,7 +60,7 @@ To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 ```
 
-Récuperer l'adresse ip
+Récupérer l'adresse ip
 
 `ip a`
 
@@ -206,7 +206,7 @@ unit-vault-0:
     started: 2020-06-24 06:48:45 +0000 UTC
 ```
 
-Maintenant Vault va pouvoir dispatcher les certificats sur les differents services.
+Maintenant Vault va pouvoir dispatcher les certificats sur les différents services.
 
 Récupération des identifiants du Dashboard Horizon
 
@@ -220,19 +220,19 @@ Connection sur l'interface web
 
 ```
 ########## VAULT  BLOCKED Unit is sealed ##############
-La procédure sur Unlease 
+La procédure sur Unlease
 
 Sur VAULT/0
 
 journalctl -u vault
 
-l'ip de vault/0 : 
+l'ip de vault/0 :
 juju status --format=yaml vault | grep public-address | awk '{print $2}'
 192.168.1.3
 
-****Sur lxd vault/0 : 
+****Sur lxd vault/0 :
 export VAULT_ADDR="https://192.168.1.57:8200"
-exit 
+exit
 ******** Sur openstack-base1
 vault operator unseal bdQ6l2RVV+QiflzTayjwxfEpG8Qjc7gUd/YReBb1ifSk
 vault operator unseal XZa5KpFXQ2YJB3MD/3tSnwG9Czh93ac2C8IIBITALSEX
@@ -244,7 +244,7 @@ juju status
 **** On voit vault "activated" .
 juju ssh vault/0 /snap/bin/vault status
 
-sur openstack-base1 : 
+sur openstack-base1 :
 
 juju run-action --wait vault/0 pause
 
