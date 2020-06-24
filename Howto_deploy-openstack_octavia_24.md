@@ -265,7 +265,7 @@ http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
 
 ## Configuration d'Octavia
 
-Création des certificats
+Création des certificats autosignés
 
 ```
 mkdir -p demoCA/newcerts
@@ -306,7 +306,7 @@ juju config octavia \
     lb-mgmt-controller-cert="$(base64 controller_cert_bundle.pem)"
 ```
 
-Configurer les sources du cloud openstack  avec octavia
+Configurer les ressources du cloud openstack  avec octavia
 
 `juju run-action --wait octavia/0 configure-resources`
 
