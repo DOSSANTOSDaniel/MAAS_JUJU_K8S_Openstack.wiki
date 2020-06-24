@@ -11,6 +11,13 @@ une **flavor** est une configuration matérielle applicable à une instance, ell
 
 Tableau des gabarits par défaut
 
+| Flavor | VCPUs | Disk | RAM |
+|:--|--|--|--:|
+|m1.tiny |1 |1 |512|
+|m1.small |1 |20 |2|
+|m1.medium |2 |40 |4|
+|m1.large |4 |80 |8|
+|m1.xlarge |8 |160 |16|
 
 Où trouver des images cloud pour Openstack
 
