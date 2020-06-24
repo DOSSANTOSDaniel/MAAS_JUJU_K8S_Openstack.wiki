@@ -27,5 +27,5 @@ https://docs.openstack.org/image-guide/obtain-images.html
 ### Sites web utiles
 
 * https://www.packer.io/intro
-* https://www.smile.eu/fr/search_results?search_api_fulltext=moula
+* https://www.smile.eu/en
 * https://www.server-world.info/en/note?os=CentOS_8&p=openstack_ussuri&f=14
