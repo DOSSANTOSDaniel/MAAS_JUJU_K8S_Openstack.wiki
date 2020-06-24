@@ -4,3 +4,5 @@ Le projet **Ceilometer** est un service qui permet de collecter des métriques s
 
 Le projet **Octavia** apporte l’équilibrage de charges à Openstack.(comme Haproxy)
 
+Le Role-Based Access Control (**RBAC**) permet aux opérateurs et aux utilisateurs d'accorder l'accès aux ressources pour des projets spécifiques.
+
