@@ -31,11 +31,11 @@ Afficher l'avancement du déploiement
 
 A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
-Se connecter sur vault quand on voit me message "vault need initialized"
+Se connecter sur vault quand on voit le message "vault need initialized"
 
 `juju ssh vault/0 `
 
-déceler les clés
+Déceler les clés
 
 ```
 vault operator init -key-shares=5 -key-threshold=3
@@ -60,11 +60,15 @@ To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
 ```
 
-Récupérer l'adresse ip
+Récupérer l'adresse ip de la machine vault
 
 `ip a`
 
+
+
 `export VAULT_ADDR="http://192.168.1.238:8200"`
+
+
 
 ```
 vault operator init -key-shares=5 -key-threshold=3
@@ -88,6 +92,10 @@ It is possible to generate new unseal keys, provided you have a quorum of
 existing unseal keys shares. See "vault operator rekey" for more information.
 
 ```
+
+Bien sauvegarder les différentes clés
+
+Déceler les certificats pour les 3
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault operator unseal jOiiYt5L8DK8BK2q9zK8kLdAeMI8OTSwXQhVj8CRnUdj
@@ -128,7 +136,10 @@ Cluster ID      d98d919b-f104-e9a9-fcfb-fdb1e699782b
 HA Enabled      false
 ```
 
+
 `export VAULT_TOKEN=s.ZyyiBs2eSyzU84H0dzmQ1Bgs`
+
+
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault token create -ttl=10m
@@ -147,6 +158,7 @@ Quitter la machine vault/o
 
 `exit`
 
+avec le dernier token
 ```
 moula@maas-home-lab:~/openstack-base1$ juju run-action --wait vault/leader authorize-charm token=s.BCPlQ336tW4IKla4tcjEXYZ5
 unit-vault-0:
@@ -218,6 +230,26 @@ Connection sur l'interface web
 
 ![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Openstack_web.png)
 
+## Installation du client Openstack
+
+Installation a faire sur la machine MAAS
+
+`sudo snap install openstackclients --classic`
+
+Mettre à jour vers la version edge
+
+`sudo snap refresh openstackclients --edge`
+
+source openrc
+
+Récupération des identifiants
+
+env | grep OS_
+
+juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
+
+http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
+
 # A faire
 
 ```
@@ -251,3 +283,4 @@ sur openstack-base1 :
 juju run-action --wait vault/0 pause
 
 ```
+
