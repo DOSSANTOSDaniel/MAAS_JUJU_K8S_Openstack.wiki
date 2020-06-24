@@ -37,8 +37,6 @@ Le SDN OpenVswitch est utilisé sur Openstack et Proxmox.
 
 **MySQL InnoDB** Cluster est la solution native de Haute disponibilité de MySQL.
 
-Sur RedHat Openshift c'est à moitier l'équivalent de JUJU.
-
 **OVN** OpenVSwitch network.
 
 **Ceilometer** et **Gnocchi** sont des outils permettant de faire de la télémétrie sur Openstack.
