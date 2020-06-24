@@ -8,7 +8,7 @@ JUJU ----> charms.
 
 **JAAS** (juju as a service).
 
-Un **bundle** c'est la combinaison de plusieurs charms pour créer un service donnée.
+Un **bundle** c'est la combinaison de plusieurs charms pour créer un service.
 Le concept de models sur juju en ligne de commande c’est le même concept que Bundle:
 
 Juju (models)------> **bundle**
