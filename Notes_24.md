@@ -9,8 +9,7 @@ Le Role-Based Access Control (**RBAC**) permet aux opérateurs et aux utilisateu
 Dans Openstack une  **flavor** ou aussi nomée gabarit désigne des ressources de calcul, et stockage.
 une **flavor** est une configuration matérielle applicable à une instance, elle va permettre de définir les ressources qui vont êtres allouées à un serveur virtuel donné.
 
-Tableau des gabarits par défaut
-
+_Tableau des gabarits par défaut_
 | Flavor | VCPUs | Disk | RAM |
 |:--|--|--|--:|
 |m1.tiny |1 |1 |512|
