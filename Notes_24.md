@@ -24,7 +24,7 @@ Où trouver des images cloud pour Openstack
 
 https://docs.openstack.org/image-guide/obtain-images.html
 
-## Sites web utiles
+### Sites web utiles
 
 https://www.packer.io/intro
 https://www.smile.eu/fr/search_results?search_api_fulltext=moula
