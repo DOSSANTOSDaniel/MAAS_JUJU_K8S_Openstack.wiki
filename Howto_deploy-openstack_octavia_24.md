@@ -457,6 +457,21 @@ juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
 *** octavia error :
 
 $juju resolved   octavia/0
+
+
+
+## Configuration d'Octavia
+
+Récupération des identifiants du Dashboard Horizon
+
+`env | grep OS_`
+
+`echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"`
+
+Connection sur l'interface web
+
+![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Openstack_web.png)
+
 ```
 
 
