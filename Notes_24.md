@@ -23,3 +23,9 @@ _Source: https://docs.openstack.org/nova/rocky/admin/flavors.html_
 Où trouver des images cloud pour Openstack
 
 https://docs.openstack.org/image-guide/obtain-images.html
+
+## Sites web utiles
+
+https://www.packer.io/intro
+https://www.smile.eu/fr/search_results?search_api_fulltext=moula
+https://www.server-world.info/en/note?os=CentOS_8&p=openstack_ussuri&f=14
