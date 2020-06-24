@@ -256,17 +256,6 @@ Exemple
 
 `openstack service list`
 
-################################################################################
-Récupération des identifiants
-
-env | grep OS_
-
-juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
-
-http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
-
-####################################################################################
-
 # A faire
 
 ```
@@ -298,6 +287,17 @@ juju ssh vault/0 /snap/bin/vault status
 sur openstack-base1 :
 
 juju run-action --wait vault/0 pause
+
+################################################################################
+Récupération des identifiants
+
+env | grep OS_
+
+juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
+
+http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
+
+####################################################################################
 
 ```
 
