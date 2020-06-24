@@ -1,5 +1,7 @@
 # Déployer Openstack Octavia
 
+## Dépploiement des models
+
 Création du model
 
 `juju add-model openstack-octavia`
@@ -38,7 +40,7 @@ watch -cd juju status --color
 juju status
 ```
 
-# Configuration d'Octavia
+## Configuration d'Octavia
 
 Création des certificats
 
