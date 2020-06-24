@@ -15,7 +15,7 @@ Ajouter le bundle de Openstack
 `cd openstack-base1/`
 
 Modifier le nom de l'interface réseau sur le fichier bundle.yaml
-Ici c'est l'interface réseau de la machine MAAS
+Ici c'est la deuxième interface réseau de la machine MAAS
 
 `vim bundle.yaml`
 
