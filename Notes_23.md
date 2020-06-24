@@ -1,6 +1,6 @@
 # Cours 23/06/2020
 
-Landscape : c'est comme Puppet
+Landscape c'est comme Puppet.
 
 Avec JUJU on peut choisir sur quelles machines du MAAS déployer un service.
 
@@ -12,10 +12,10 @@ Afficher les informations sur une machine
 
 LXD c'est un orchestrateur de LXC.
 
-Le quorum : permet de gérer le minimum de machines sur un cluster.
+Le quorum permet de gérer le minimum de machines sur un cluster.
 
 Sur un cluster Ceph, on se connecte sur le mon leader
-Afficher des informations concernant le cluster Ceph
+pour afficher les informations concernant le cluster Ceph
 
 ```
 sudo ceph -s
