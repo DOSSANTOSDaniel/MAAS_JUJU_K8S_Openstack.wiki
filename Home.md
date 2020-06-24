@@ -2,7 +2,7 @@
 
 * **22_06_2020**
 
-    * [Cours](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22)
+    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22)
 
     * [Howto](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_22)
 
@@ -14,7 +14,7 @@
 
 * **23_06_2020**
 
-    * [Cours](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_23)
+    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_23)
 
     * [Howto_add_machine_with_JUJU](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_add_machine_with_JUJU_23)
 
