@@ -31,7 +31,7 @@ Afficher l'avancement du déploiement
 
 A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
-Se connecter sur vault
+Se connecter sur vault quand on voit me message "vault need initialized"
 
 `juju ssh vault/0 `
 
