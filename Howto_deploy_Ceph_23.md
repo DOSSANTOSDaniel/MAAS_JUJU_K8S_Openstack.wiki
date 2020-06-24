@@ -1,4 +1,4 @@
-# Deploiement de baies de Stockage en Ceph
+# Déploiement des baies de stockage évolutives sur CEPH
 
 Ajouter le model
 
