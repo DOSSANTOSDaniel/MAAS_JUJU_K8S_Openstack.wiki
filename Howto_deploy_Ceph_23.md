@@ -1,4 +1,4 @@
-# Ceph baies de stockage
+# Deploiement de baies de Stockage en Ceph
 
 Ajouter le model
 
@@ -21,7 +21,7 @@ Voir l'avancée du déploiement
 
 ![juju_status_ceph](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/juju_status_ceph.png)
  
-Installation de mgr sur chaque mon
+Installation du mgr sur chaque noeud mon
 
 `sudo apt -y install ceph-mgr-dashboard`
 
