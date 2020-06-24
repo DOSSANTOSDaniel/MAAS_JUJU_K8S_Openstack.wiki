@@ -28,3 +28,5 @@ Travaux pratiques supervisés par Mr Moula BADJI [Linkedin](https://www.linkedin
     * [Howto_deploy_Openstack](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_23)
 
 * **24_06_2020**
+
+    * [Notes](#)
