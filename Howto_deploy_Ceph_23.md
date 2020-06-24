@@ -15,7 +15,7 @@ Déployer
 
 ` juju deploy ./bundle.yaml`
 
-Voir l'avancée du deploiement
+Voir l'avancée du déploiement
 
 `juju status`
 
@@ -27,7 +27,7 @@ Installation de mgr sur chaque mon
 
 ## Interface web mgr
 
-Identifier la machine qui contient le mgr puis se connecter dessus, on obtient cette information avec la commande 
+Identifier la machine qui contient le mgr puis se connecter dessus, on obtient cette information avec la commande
 
 `sudo ceph -s`
 
@@ -70,7 +70,7 @@ https://tychecloud.wf:8443/#/login
 
 ## Ajout d'un nouveau OSD
 
-Chager le bundle.yaml pour ajouter un nouveau OSD puis relancer la commande deploy !!
+Changer le bundle.yaml pour ajouter un nouveau OSD puis relancer la commande deploy !!
 
 ```
 cd ceph-base/
@@ -134,29 +134,29 @@ $juju add-model ceph-base
     3 Nodes for Ceph OSDs
     3 Ceph monitors in LXD containers on the OSD machines
     juju deploy cs:~openstack-charmers/bundle/ceph-base-9
-OU : 
+OU :
 $charm pull  cs:~openstack-charmers/bundle/ceph-base-9 ~/ceph-base
 $cd ceph-base
-$juju deploy ./bundle.yaml 
+$juju deploy ./bundle.yaml
 #### Sur les machines CEPH-MON : ######
-$juju machines 
+$juju machines
 $juju ssh 0/lxd/0    ---- $juju ssh 1/lxd/0   -----$juju ssh 2/lxd/0
 $sudo su  #ceph -s
 $sudo su  #ceph -w
-$sudo su  #ceph health 
+$sudo su  #ceph health
 ##########  sur chaque CEPH/MON on install ceph-mgr-dashboard
-1) sudo su # apt -y install ceph-mgr-dashboard 
+1) sudo su # apt -y install ceph-mgr-dashboard
 2) Sur le node mgr active à trouver avec : ceph -s
-$sudo su   #ceph mgr module enable dashboard 
-$sudo su   #ceph dashboard create-self-signed-cert 
-$sudo su   #ceph dahboard ac-user-create moula mou68mama administrator 
-Trouver l'ip de LXD du cepĥ-mon mgr actif : ip a 
+$sudo su   #ceph mgr module enable dashboard
+$sudo su   #ceph dashboard create-self-signed-cert
+$sudo su   #ceph dashboard ac-user-create moula mou68mama administrator
+Trouver l'ip de LXD du cepĥ-mon mgr actif : ip a
 Sur le navigateur : https://<ip-lxd-ceph-mon-actif>:8443
 user: moula password: mou68mama
-######## Rajouter un noeud avec ceph-osd et ceph-mon
-sur le modele ceph : 
-moula@maas-home-lab:~/ceph-base$ juju add-unit ceph-osd 
-######## Rajouter ceph-FS 
+######## Ajouter un noeud avec ceph-osd et ceph-mon
+sur le modèle ceph :
+moula@maas-home-lab:~/ceph-base$ juju add-unit ceph-osd
+######## Ajouter ceph-FS
 juju deploy cs:ceph-fs-23
 juju deploy ceph-fs
 juju add-relation ceph-fs ceph-mon
