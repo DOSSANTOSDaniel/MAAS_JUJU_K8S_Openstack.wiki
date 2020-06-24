@@ -18,7 +18,9 @@ Modifier l'interface
 
 Téléchargement d'octavia 
 
-`curl https://raw.githubusercontent.com/openstack-charmers/openstack-bundles/master/stable/overlays/loadbalancer-octavia.yaml -o loadbalancer-octavia.yaml `
+```
+curl https://raw.githubusercontent.com/openstack-charmers/openstack-bundles/master/stable/overlays/loadbalancer-octavia.yaml -o loadbalancer-octavia.yaml 
+```
 
 Déployer Openstack avec Octavia
 
