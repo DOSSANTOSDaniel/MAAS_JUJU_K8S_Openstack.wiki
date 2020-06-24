@@ -11,9 +11,12 @@ Création d'un nouveau model
 `juju add-model kubernetes`
 
 Ajouter le bundle de kubernetes
+
+```
 charm pull cs:bundle/canonical-kubernetes ~/canonical-kubernetes
 
 cd canonical-kubernetes/
+```
 
 Déployer Kubernetes
 
