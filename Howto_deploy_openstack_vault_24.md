@@ -35,6 +35,12 @@ Se connecter sur vault quand on voit le message "vault need initialized"
 
 `juju ssh vault/0 `
 
+Récupérer l'ip de vault
+
+`ip a`
+
+
+
 Déceler les clés
 
 ```
@@ -159,6 +165,9 @@ Quitter la machine vault/o
 `exit`
 
 avec le dernier token
+
+Activer le token sur JUJU
+
 ```
 moula@maas-home-lab:~/openstack-base1$ juju run-action --wait vault/leader authorize-charm token=s.BCPlQ336tW4IKla4tcjEXYZ5
 unit-vault-0:
@@ -240,8 +249,14 @@ Mettre à jour vers la version edge
 
 `sudo snap refresh openstackclients --edge`
 
-source openrc
+source ~/openstack-base1/openrc
 
+Maintenant on peut utiliser le client openstack
+Exemple
+
+`openstack service list`
+
+################################################################################
 Récupération des identifiants
 
 env | grep OS_
@@ -249,6 +264,8 @@ env | grep OS_
 juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
 
 http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
+
+####################################################################################
 
 # A faire
 
