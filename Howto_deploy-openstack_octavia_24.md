@@ -44,11 +44,15 @@ juju status
 
 A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
-Se connecter sur vault
+Se connecter sur vault quand on voit me message "vault need initialized"
 
 `juju ssh vault/0 `
 
-déceler les clés
+ip a
+
+export vault-addr="
+
+Déceler les clés
 
 ```
 vault operator init -key-shares=5 -key-threshold=3
