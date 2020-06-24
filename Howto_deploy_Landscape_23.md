@@ -18,7 +18,7 @@ Lancer le déploiement
 `juju deploy ./bundle.yaml`
 
 
-# Deployer un cluster landscape avec 4 machines
+# Déployer un cluster landscape avec 4 machines
 
 Ajouter le model
 
@@ -29,7 +29,7 @@ Télécharger le charm
 ```
  charm pull  cs:bundle/landscape-scalable-7 ~/landscape
  
- cd landscape 
+ cd landscape
 ```
 
 Déployer Landscape
@@ -48,9 +48,9 @@ Déployer Landscape
  ##landscape dense : 1 machine physique #######
  charm pull  cs:bundle/landscape-dense ~/landscape
  
- **** préciser la machine : 
+ **** préciser la machine :
  juju deploy landscape-dense-maas --map-machines=existing,0=0
  cd landscape
- juju deploy ./bundle.yaml 
+ juju deploy ./bundle.yaml
   juju status haproxy
   http://ip-haproxy
