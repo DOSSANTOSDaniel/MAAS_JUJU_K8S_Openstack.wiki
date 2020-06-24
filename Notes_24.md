@@ -17,6 +17,7 @@ _Tableau des gabarits par défaut_
 |m1.medium |2 |40 |4|
 |m1.large |4 |80 |8|
 |m1.xlarge |8 |160 |16|
+
 _Source: https://docs.openstack.org/nova/rocky/admin/flavors.html_
 
 Où trouver des images cloud pour Openstack
