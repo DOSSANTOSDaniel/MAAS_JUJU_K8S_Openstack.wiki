@@ -33,3 +33,5 @@ Travaux pratiques supervisés par Mr Moula BADJI [Linkedin](https://www.linkedin
     * [Notes](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Notes_24)
 
     * [Howto_deploy-openstack_octavia](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy-openstack_octavia_24)
+
+    * [Howto_deploy_openstack_vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_openstack_vault_24)
