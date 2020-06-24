@@ -53,16 +53,6 @@ Avec JUJU on fait du multi-cloud, chaque client va avoir son propre cloud, entre
 
 Sur ubuntu Landscape est l'équivalent de puppet, chef...
 
-
-## Interfaces web
-
-**JUJU**
-https://tychecloud.wf:17070/dashboard/models
-
-**kubernetes**
-https://tychecloud.wf/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/node?namespace=default
-
-
 ## sites web
 
 https://ubuntu.com/blog/ovhcloud-drives-flash-storage-strategy-with-lxd
