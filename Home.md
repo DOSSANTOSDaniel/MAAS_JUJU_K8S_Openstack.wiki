@@ -4,7 +4,7 @@ Travaux pratiques supervisés par Mr Moula BADJI [Linkedin](https://www.linkedin
 
 * **22_06_2020**
 
-    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_22)
+    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_22)
 
     * [Howto](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_22)
 
@@ -16,7 +16,7 @@ Travaux pratiques supervisés par Mr Moula BADJI [Linkedin](https://www.linkedin
 
 * **23_06_2020**
 
-    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Cours_23)
+    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_23)
 
     * [Howto_add_machine_with_JUJU](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_add_machine_with_JUJU_23)
 
