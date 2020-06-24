@@ -18,6 +18,7 @@ _Tableau des gabarits par défaut_
 |m1.large |4 |80 |8|
 |m1.xlarge |8 |160 |16|
 
+
 Où trouver des images cloud pour Openstack
 
 https://docs.openstack.org/image-guide/obtain-images.html
