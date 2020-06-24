@@ -17,8 +17,6 @@ Sur kubernetes **Etcd** est une unité de stockage distribuée persistante et l�
 
 Le SDN sur kubernetes c’est : **Flannel**
 
-Sur Ubuntu, Cloud-init permet d’approvisionner des machines.
-
 C’est l’équipe de CoreOS qui a développé le SDN Flannel.
 
 Fedora Core Os c’est une distribution optimisée pour le cloud, elle se met à jour à chaque démarrage.
