@@ -14,14 +14,14 @@ charm pull cs:bundle/openstack-base ~/openstack-octavia
 cd openstack-octavia/
 ```
 
-Modifier le nom de l'interface réseau eno2 en enp4s0f1 (Deuxième carte sur la machine MAAS) 
+Modifier le nom de l'interface réseau eno2 en enp4s0f1 (Deuxième carte sur la machine MAAS)
 
 `vim bundle.yaml `
 
-Téléchargement d'octavia 
+Téléchargement d'octavia
 
 ```
-curl https://raw.githubusercontent.com/openstack-charmers/openstack-bundles/master/stable/overlays/loadbalancer-octavia.yaml -o loadbalancer-octavia.yaml 
+curl https://raw.githubusercontent.com/openstack-charmers/openstack-bundles/master/stable/overlays/loadbalancer-octavia.yaml -o loadbalancer-octavia.yaml
 ```
 
 Modifier le fichier
@@ -306,24 +306,24 @@ juju config octavia \
     lb-mgmt-controller-cert="$(base64 controller_cert_bundle.pem)"
 ```
 
-Configuer les sources du cloud openstack  avec octavia
+Configurer les sources du cloud openstack  avec octavia
 
 `juju run-action --wait octavia/0 configure-resources`
 
 # A faire
 
 ```
-************* AVOIR LES INFOS DU DASHBOARD OPENSATCK  *************** 
+************* AVOIR LES INFOS DU DASHBOARD OPENSATCK  ***************
 
 juju status openstack-dashboard
 source ~/openstack-base1/openrc
 echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"
-http:IP/horizon 
+http:IP/horizon
 juju ssh openstack-dashboard/0
 
 ####### openstack image list
 
-During deployment the Juju glance-simplestreams charm should have added a few default disk images in addition to the Amphora image used by Octavia. 
+During deployment the Juju glance-simplestreams charm should have added a few default disk images in addition to the Amphora image used by Octavia.
 To verify that these images were created run the following;
 
 $openstack image list
@@ -337,7 +337,7 @@ $openstack image list
 | a9ede5d1-612b-4894-9270-c49ebe8dcd43 | auto-sync/ubuntu-xenial-16.04-amd64-server-20200522-disk1.img   | active |
                
 
-############### Rajouter Image #################
+############### Ajouter Image #################
 
 curl https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img | \
     openstack image create --public --container-format=bare \
@@ -355,11 +355,11 @@ curl https://fr2.rpmfind.net/linux/fedora/linux/releases/32/Cloud/x86_64/images/
     openstack image create --public --container-format=bare \
     --disk-format=qcow2 fedora32
         
-Pour verifier : 
+Pour verifier :
 
 $openstack image list
 
-On verra bionic,  focal,  centos7 et fedora32 en plus 
+On verra bionic,  focal,  centos7 et fedora32 en plus
 
 --------------------------------------+-----------------------------------------------------------------+--------+
 | ID                                   | Name                                                            | Status |
@@ -382,7 +382,7 @@ openstack flavor create --vcpus 2 --ram 2048 --disk 20 m1.medium
 
 openstack flavor create --vcpus 4 --ram 4096 --disk 40 m1.large
 
-openstack flavor list 
+openstack flavor list
 
 --------------------------------------+-----------+------+------+-----------+-------+-----------+
 | ID                                   | Name      |  RAM | Disk | Ephemeral | VCPUs | Is Public |
@@ -395,7 +395,7 @@ openstack flavor list
 
 ############# Add Networks and Subnets ################
 
-**** Créer deux réseaux : un externet et un autre interne 
+**** Créer deux réseaux : un externe et un autre interne
 
 $openstack network create ext_net --share --external --provider-network-type flat --provider-physical-network physnet1
 
@@ -406,7 +406,7 @@ $openstack subnet create ext_subnet --no-dhcp --allocation-pool start=192.168.1.
     --subnet-range 192.168.1.0/24 --gateway 192.168.1.254 --dns-nameserver 192.168.1.254 --network ext_net
     
 
-**** Créer le réseau interne 
+**** Créer le réseau interne
 
 $openstack network create int_net
 
@@ -433,7 +433,7 @@ juju add-unit -n5 nova-compute # Add 5 more units
 
 ******** To horizontally scale Neutron Gateway:
 juju add-unit neutron-gateway # Add one more unit
-juju add-unit -n2 neutron-gateway # Add 2 more unitsa
+juju add-unit -n2 neutron-gateway # Add 2 more unit
 
 ************** To horizontally scale Ceph:
 
@@ -450,12 +450,13 @@ juju add-unit --to <machine-id-of-compute-service> ceph-osd
 
 
 
-******* Déployer l'image AMPHORA : 
+******* Déployer l'image AMPHORA :
 juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
 
 
-*** ocatvia error : 
+*** octavia error :
 
 $juju resolved   octavia/0
 ```
+
 
