@@ -1,0 +1,2 @@
+# Déployer Openstack avec Vault
+
