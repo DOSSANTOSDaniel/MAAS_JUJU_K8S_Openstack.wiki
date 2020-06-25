@@ -1,6 +1,6 @@
 ## :warning: En maintenance
 # Wiki TP
-Travaux pratiques supervisés par Mr Moula BADJI [Linkedin](https://www.linkedin.com/in/moula-badji-8550b773)
+Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.linkedin.com/in/moula-badji-8550b773)
 
 * **22_06_2020**
 
