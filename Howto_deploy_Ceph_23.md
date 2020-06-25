@@ -64,7 +64,7 @@ Se connecter sur l'interface web
 
 ![ceph_cluster](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_cluster.png)
 
-https://<IP>:8443/#/login
+https://IP:8443/#/login
 
 Le dashboard de Ceph utilise le port 8443.
 
