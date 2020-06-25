@@ -35,3 +35,4 @@ Site web du projet : https://www.packer.io/
 * https://www.packer.io/intro
 * https://www.smile.eu/en
 * https://www.server-world.info/en/note?os=CentOS_8&p=openstack_ussuri&f=14
+* https://www.hashicorp.com/
