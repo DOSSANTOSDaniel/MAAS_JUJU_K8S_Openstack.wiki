@@ -25,7 +25,9 @@ Où trouver des images cloud pour Openstack
 https://docs.openstack.org/image-guide/obtain-images.html
 
 **Packer** est un outil open source supporté par Hashicorp.
+
 **Packer** permet de créer des images machine sur mesure pour plusieurs plateformes, il fonctionne sur la plupart des systèmes d’exploitation.
+
 Site web du projet : https://www.packer.io/
 
 ### Sites web utiles
