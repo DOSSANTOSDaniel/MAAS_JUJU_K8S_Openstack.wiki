@@ -37,7 +37,7 @@ Le SDN OpenVswitch est utilisé sur Openstack et Proxmox.
 
 **MySQL InnoDB** Cluster est la solution native de Haute disponibilité de MySQL.
 
-**OVN** OpenVSwitch network.
+**OVN** Open Virtual Network.
 
 **Ceilometer** et **Gnocchi** sont des outils permettant de faire de la télémétrie sur Openstack.
 
@@ -47,12 +47,12 @@ Sur ubuntu **Landscape** est l'équivalent de puppet, chef...
 
 ## sites web utiles
 
-https://ubuntu.com/blog/ovhcloud-drives-flash-storage-strategy-with-lxd
+* https://ubuntu.com/blog/ovhcloud-drives-flash-storage-strategy-with-lxd
 
-https://github.com/openstack-charmers
+* https://github.com/openstack-charmers
 
-https://www.server-world.info/en/note?os=CentOS_8&p=openstack_ussuri&f=5
+* https://www.server-world.info/en/note?os=CentOS_8&p=openstack_ussuri&f=5
 
-https://jaas.ai/search?type=bundle
+* https://jaas.ai/search?type=bundle
 
-https://landscape.canonical.com/
+* https://landscape.canonical.com/
