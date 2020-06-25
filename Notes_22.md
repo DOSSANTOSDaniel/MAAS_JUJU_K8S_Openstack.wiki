@@ -4,7 +4,7 @@ Proxmox  ----> turnkey.
 
 JUJU ----> charms.
 
-**Ussuri** c’est la nouvelle version d’Openstack.
+**Ussuri** c’est la nouvelle version d’Openstack : https://www.openstack.org/software/ussuri/.
 
 **JAAS** (juju as a service).
 
