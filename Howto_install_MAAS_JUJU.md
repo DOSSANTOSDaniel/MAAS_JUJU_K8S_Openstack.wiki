@@ -196,19 +196,35 @@ On copie la clé puis on la colle là ou c'est demandée
 
 `cat .ssh/id\_rsa.pub`
 
+![MAAS_SSH_Key](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_SSH_Key.png)
+
 Appuyer sur "go to dashboard"
+
+Ici on va indiquer le nom de la région et le DNS.
+
+![MAAS_region_DNS](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_region_DNS.png)
 
 Appuyer sur "continue"
 
-Appuyer sur l'onglet "subnets"
+Sélectionner les images de Ubuntu 18.04 et 20.04.
+
+![MAAS_Images](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_Images.png)
 
 Configuration des plages IP
 
-range
+Appuyer sur l'onglet "subnets"
 
-range dynamic
+![MAAS_range](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_range.png)
 
-Appuyer sur "Enable DHCP"
+La partie range désigne la plage d'adresses IP pour le "commissioning".
+
+Range dynamic désigne la plage d'adresses IP attribuées aux machines déployées par MAAS.
+
+Appuyer sur "Enable DHCP" pour activer le DHCP de MAAS.
+
+Configuration du système d'exploitation a lancer pendant le "commissionning" et le déploiement
+
+![MAAS_commi](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_com_deploy_os.png)
 
 ## MAAS et KVM
 
@@ -218,25 +234,41 @@ Installation de Virsh pour tester la connexion sur l'hyperviseur KVM
 
 `virsh -c qemu+ssh://daniel@192.168.0.24/system list --all`
 
-Appuyer "add KVM"
+Connecter l'hyperviseur KVM sur MAAS
 
-"qemu+ssh://daniel@192.168.0.24/system"
+Appuyer sur l'onglet "KVM" puis sur "add KVM"
 
-pass : c'est le mot de passe de la machine KVM
+![MAAS_KVM](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_KVM.png)
 
-Pour que le comissionning fonctionne il faut désactiver le DHCP de la box FAI.
+Adresse de connection : "qemu+ssh://daniel@192.168.0.24/system".
+
+Password : c'est le mot de passe de l'utilisateur courent sur la machine hyperviseur KVM.
+
+Appuyer maintenant sur "Save KVM"
+
+![MAAS_add_KVM](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_add_KVM.png)
+
+Voici l'affichage de l'hyperviseur.
+
+Pour que le "comissionning" fonctionne il faut désactiver le DHCP de la box FAI de chez nous.
+
+Commissioning des machines.
+
+![MAAS_commi2](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/MAAS/MAAS_commi.png)
 
 Sur l'hyperviseur KVM on va créer quelques machines virtuelles, on va configurer ces machines pour quelles démarrent sur le réseau (PXE).
 
-On va sur l'interface web de MAAS et on commisionne toutes les machines pour récupérer les informations de CPU, de mémoire et de stockage.
+On va sur l'interface web de MAAS et on commisionne toutes les machines pour récupérer les informations du CPU, de la mémoire et du stockage.
+
+![KVM_PXE](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/KVM/KVM_PXE.png)
+
+Voici les machines qui démarrent par le réseau (PXE).
 
 ## Installation de JUJU
 
-Sur la machine MAAS
-
 `sudo snap install juju --classic`
 
-Attention JUJU ne s'installe qu'en mode "--classic"
+Attention JUJU s'installe qu'en mode "--classic"
 
 Les SNAPS utilisent des modes différents de confinement pour les applications.
 
@@ -250,24 +282,25 @@ Modes de confinement :
 |             |comme une application traditionnelle.                               |
 |Devmade      |C'est un mode spécial pour les développeurs.                        |
 
-
 ### Création d'un cloud
 
 `juju add-cloud --local`
 
 Choisir le type : maas
 
+```
 Select cloud type: maas
 
 Enter a name for your maas cloud: maaslab
 
 Enter the API endpoint url: http://192.168.0.100:5240/MAAS
+```
 
 ### Création des certificats
 
-juju add-credential maaslab
+`juju add-credential maaslab`
 
-
+```
 Enter credential name: maaslab
 
 Regions
@@ -278,6 +311,9 @@ Select region [any region, credential is not region specific]: any
 Enter maas-oauth:
 
 Credential "maaslab" added locally for cloud "maaslab".
+```
+Au moment où il y a la demande "Enter maas-oauth:" on va sur l'interface web de MAAS,
+pour récupérer la clé de l'API.
 
 ### Création du controller
 
@@ -285,7 +321,12 @@ Credential "maaslab" added locally for cloud "maaslab".
 
 Pour que le controller soit créé avec une machines disponible qui a 1GO de mémoire RAM.
 
-Les "constraints" permettent de cibler une machine en particulier selon certains critères.
+Les "constraints" permettent de cibler une machine en particulier selon certains critères,
+ici le critére est 1GO de mémoire RAM.
+
+La création du controller s'initialise.
+
+![JUJU_controller](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/JUJU/JUJU_controller.png)
 
 ### Activation de l'interface web de JUJU
 
@@ -298,6 +339,10 @@ Your login credential is:
 username: admin
 password: b351559f52f1e2057ff3dabc498c6fa7
 ```
+
+Voici le dashboard.
+
+![JUJU_dash](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/JUJU/JUJU_dash.png)
 
 ### Déployer des services avec JUJU
 
