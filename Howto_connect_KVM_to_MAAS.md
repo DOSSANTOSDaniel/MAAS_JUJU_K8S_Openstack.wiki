@@ -1,5 +1,31 @@
 # Connection de KVM sur MAAS
 
+## Informations systéme et réseau
+
+```
++-------|Proxmox|--------------+
+|                              |
+| |VM MAAS(JUJU client)|>......|......
+|                          .   |     .
+| |VM PostgreSQL|>..........   |     .
+|                              |     .
++------------------------------+     .
+                                     .
++---|KVM Hyperviseur|----+           .
+|                        |           .
+| |VM JUJU controller|>..|............
+|                        |           .
+| |VM Xn|>...............|............
++------------------------+
+```
+
+|Machine   |IP              |Version|
+|:---------|:---------------|:------|
+|Proxmox   | 192.168.0.21-23|6.2-8  |
+|KVM       | 192.168.0.24   |4.2.0-7|
+|MAAS      | 192.168.0.100  |2.8    |
+|PostgreSQL| 192.168.0.103  |12.2   |
+
 Installation de Virsh pour tester la connexion sur l'hyperviseur KVM
 
 `sudo apt install libvirt-clients`
