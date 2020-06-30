@@ -39,5 +39,5 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 * **06_07_2020**
 
 * **Rendu final des procédures**
-    * [Howto_install_MAAS_JUJU_connect_KVM](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_install_MAAS_JUJU)
+    * [Howto_install_MAAS_JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_install_MAAS_JUJU)
     * [Howto_connect_KVM_to_MAAS](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_connect_KVM_to_MAAS)
