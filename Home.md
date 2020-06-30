@@ -38,4 +38,5 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 
 * **06_07_2020**
 
-* **Compte-rendu final**
+* **Rendu final**
+    - [Howto_install_MAAS_JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_install_MAAS_JUJU)
