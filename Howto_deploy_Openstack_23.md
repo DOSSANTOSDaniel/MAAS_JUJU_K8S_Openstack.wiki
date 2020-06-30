@@ -31,4 +31,4 @@ Afficher l'avancement du déploiement
 
 Connection sur l'interface web
 
-![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Openstack_web.png)
+![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Openstack/Openstack_web.png)

@@ -8,7 +8,7 @@ Affiche les images du cluster
 
 `openstack image list`
 
-Affiche se qui a été déployé
+Affiche ce qui a été déployé
 
 `openstack endpoint list`
 

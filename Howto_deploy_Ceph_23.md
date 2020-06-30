@@ -19,7 +19,7 @@ Voir l'avancée du déploiement
 
 `juju status`
 
-![juju_status_ceph](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/juju_status_ceph.png)
+![juju_status_ceph](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Ceph/juju_status_ceph.png)
  
 Installation du mgr sur chaque noeud mon
 
@@ -62,13 +62,13 @@ Se connecter sur l'interface web
 
 `sudo ceph -s`
 
-![ceph_cluster](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_cluster.png)
+![ceph_cluster](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Ceph/ceph_cluster.png)
 
 https://IP:8443/#/login
 
 Le dashboard de Ceph utilise le port 8443.
 
-![ceph_dashboard](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/ceph_dashboard.png)
+![ceph_dashboard](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Ceph/ceph_dashboard.png)
 
 ## Ajout d'un nouveau OSD
 

@@ -128,10 +128,10 @@ Décommenter et ajouter un *
 
 ```
 avant :
-#listen\_addresses = 'localhost'
+#listen_addresses = 'localhost'
 
 après :
-listen\_addresses = '*'
+listen_addresses = '*'
 ```
 `sudo service postgresql restart`
 
@@ -144,7 +144,9 @@ Installation de la version 2.8 de MAAS sur une nouvelle machine
 On va vérifier la connexion entre MAAS et la base de donnée PostgreSQL.
 
 Pour commencer on installe le client PostgreSQL sur MAAS pour tester la connexion.
+
 Attention on doit installer la version exacte du client par rapport au serveur.
+
 Si notre serveur "PostgreSQL 12" alors le client c'est "postgresql-client-12".
 
 `sudo apt install postgresql-client-12`
@@ -168,6 +170,7 @@ Maintenant que la connexion à la base de donnée MAAS fonctionne, on peut initi
 `sudo maas init region+rack --database-uri "postgres://daniel:digital@192.168.0.102/maas"`
 
 vérification du status des services MAAS
+
 `sudo maas status`
 
 Normalement tout doit être running sauf :
@@ -280,7 +283,7 @@ Credential "maaslab" added locally for cloud "maaslab".
 
 `juju bootstrap --bootstrap-constraints mem=1G`
 
-Pour que le controller soi créé avec une machines disponible qui a 1GO de mémoire RAM.
+Pour que le controller soit créé avec une machines disponible qui a 1GO de mémoire RAM.
 
 Les "constraints" permettent de cibler une machine en particulier selon certains critères.
 

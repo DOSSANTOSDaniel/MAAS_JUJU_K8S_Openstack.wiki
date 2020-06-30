@@ -8,9 +8,9 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 
     * [Notes_pratique](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_pratique_22)
 
-    * [Howto_deployer_kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deployer_kubernetes_22)
+    * [Howto_deployer_kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Kubernetes_22)
 
-    * [Howto_deployer_openstack](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deployer_openstack_22)
+    * [Howto_deployer_openstack](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Openstack_22)
 
     * [Howto_remove_model](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_remove_model_22)
 
@@ -32,9 +32,9 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 
     * [Notes](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Notes_24)
 
-    * [Howto_deploy-openstack_octavia](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy-openstack_octavia_24)
+    * [Howto_deploy-openstack_octavia](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_Octavia_24)
 
-    * [Howto_deploy_openstack_vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_openstack_vault_24)
+    * [Howto_deploy_openstack_vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_Vault_24)
 
 * **06_07_2020**
 
