@@ -6,7 +6,7 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 
     * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_22)
 
-    * [Notes_2](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_pratique_22)
+    * [Notes_2](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_2_22)
 
     * [Howto_deployer_kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Kubernetes_22)
 
