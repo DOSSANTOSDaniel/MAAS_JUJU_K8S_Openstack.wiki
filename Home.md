@@ -36,6 +36,8 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
 
     * [Howto_deploy_Openstack_Vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_Vault_24)
 
+    * [Openstack_commands](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Openstack_commands_24)
+
 * **06_07_2020**
 
 * **Rendu final des procédures**
