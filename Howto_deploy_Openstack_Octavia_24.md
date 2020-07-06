@@ -103,6 +103,7 @@ applicable law.
 
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
+```
 
 Bien sauvegarder les différentes clés dans un fichier à part.
 
