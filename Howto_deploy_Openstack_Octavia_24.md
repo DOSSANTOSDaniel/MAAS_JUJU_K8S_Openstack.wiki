@@ -28,27 +28,61 @@ Modifier le fichier
 
 `vim  loadbalancer-octavia.yaml`
 
+Ajouter  ce bout de code après trunk 
+
+```
+options:
+   source: ppa:simplestreams-dev/trunk
+   use_swift: False
+   mirror_list: "[{url: 'http://cloud-images.ubuntu.com/daily/',
+       name_prefix: 'ubuntu:released',
+       path: 'streams/v1/index.sjson',
+       max: 1,
+       item_filters: [
+           'release~(xenial|bionic|focal)',
+           'arch~(x86_64|amd64)',
+           'ftype~(disk1.img|disk.img)'
+           ]
+       },
+       {url: 'http://cloud-images.ubuntu.com/minimal/daily/',
+        name_prefix: 'ubuntu:released',
+        path: 'streams/v1/index.sjson',
+        max: 1,
+        item_filters: [
+            'release~(xenial|bionic|focal)',
+            'arch~(x86_64|amd64)',
+            'ftype~(disk1.img|disk.img)'
+            ]
+       }]"
+to
+- lxd:0
+```
+
 Déployer Openstack avec Octavia
 
 `juju deploy ./bundle.yaml --overlay loadbalancer-octavia.yaml`
 
 Suivre l'avancement du déploiement du model
 
-```
-watch -cd juju status --color
 
-juju status
-```
+`watch -cd juju status --color`
+
 
 ## Configuration de vault
 
 A un moment vault va bloquer le déploiement du model, car on a besoin de déceler les certificats pour que voult puise les propager aux autres services.
 
-Se connecter sur vault quand on voit le message "vault need initialized"
+Se connecter sur la machine vault quand on voit le message "vault need initialized"
 
 `juju ssh vault/0 `
 
-Déceler les clés
+Récupérer l'adresse ip de la machine vault
+
+`ip a`
+
+`export VAULT_ADDR="http://192.168.1.238:8200"`
+
+Afficher les clés
 
 ```
 vault operator init -key-shares=5 -key-threshold=3
@@ -60,8 +94,6 @@ Unseal Key 5: dqLnrN7/nhswNiJ89NGU6Y8ag94vmtdBX5lSIWZvQmso
 
 Initial Root Token: s.N792P5isPSURbn11hSWAYPBK
 
-
-
 The programs included with the Ubuntu system are free software;
 the exact distribution terms for each program are described in the
 individual files in /usr/share/doc/*/copyright.
@@ -71,44 +103,10 @@ applicable law.
 
 To run a command as administrator (user "root"), use "sudo <command>".
 See "man sudo_root" for details.
-```
 
-Récupérer l'adresse ip de la machine vault
+Bien sauvegarder les différentes clés dans un fichier à part.
 
-`ip a`
-
-
-
-`export VAULT_ADDR="http://192.168.1.238:8200"`
-
-
-
-```
-vault operator init -key-shares=5 -key-threshold=3
-Unseal Key 1: jOiiYt5L8DK8BK2q9zK8kLdAeMI8OTSwXQhVj8CRnUdj
-Unseal Key 2: +oeejlXqXgm7v90sXjxKcSinw62I6nNu9piIrLg59jwi
-Unseal Key 3: K2LPioxHlsIDbVi6xuHnnQ/fNiN3nfk0xKTAS/segVW0
-Unseal Key 4: 3FEWGqNAYxNrf5mKznkkauMCvTMQtcyewJQMJnkWwcww
-Unseal Key 5: B+3jACJfwJtuGpKIEymelZg2rOIp22QCMPtRvu/aEDKo
-
-Initial Root Token: s.ZyyiBs2eSyzU84H0dzmQ1Bgs
-
-Vault initialized with 5 key shares and a key threshold of 3. Please securely
-distribute the key shares printed above. When the Vault is re-sealed,
-restarted, or stopped, you must supply at least 3 of these keys to unseal it
-before it can start servicing requests.
-
-Vault does not store the generated master key. Without at least 3 key to
-reconstruct the master key, Vault will remain permanently sealed!
-
-It is possible to generate new unseal keys, provided you have a quorum of
-existing unseal keys shares. See "vault operator rekey" for more information.
-
-```
-
-Bien sauvegarder les différentes clés
-
-Déceler les certificats pour les 3
+Déceler 3 certificats, on laisse les deux autres en plus
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault operator unseal jOiiYt5L8DK8BK2q9zK8kLdAeMI8OTSwXQhVj8CRnUdj
@@ -149,10 +147,9 @@ Cluster ID      d98d919b-f104-e9a9-fcfb-fdb1e699782b
 HA Enabled      false
 ```
 
+Configuration du token
 
 `export VAULT_TOKEN=s.ZyyiBs2eSyzU84H0dzmQ1Bgs`
-
-
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault token create -ttl=10m
@@ -171,7 +168,7 @@ Quitter la machine vault/o
 
 `exit`
 
-avec le dernier token
+Avec le dernier token
 ```
 moula@maas-home-lab:~/openstack-base1$ juju run-action --wait vault/leader authorize-charm token=s.BCPlQ336tW4IKla4tcjEXYZ5
 unit-vault-0:
@@ -233,7 +230,23 @@ unit-vault-0:
 
 Maintenant Vault va pouvoir dispatcher les certificats sur les différents services.
 
-Récupération des identifiants du Dashboard Horizon
+## Connexion sur le dashboard Horizon
+
+Récupération des identifiants et l'IP du dashboard Horizon
+
+Afficher le statut du dashboard
+
+`juju status openstack-dashboard`
+
+`source openrc`
+ou
+`source ~/openstack-base1/openrc`
+
+Adresse IP du dashboard
+
+`juju status openstack-dashboard/0* | grep Container | awk '{print $3}'`
+
+Les identifiants de connexion
 
 `env | grep OS_`
 
@@ -241,7 +254,13 @@ Récupération des identifiants du Dashboard Horizon
 
 Connection sur l'interface web
 
+_http://<dashboard ip>/horizon_
+
 ![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Openstack/Openstack_web.png)
+
+Se connecter sur la machine qui héberge le dashboard
+
+`juju ssh openstack-dashboard/0`
 
 ## Installation du client Openstack
 
@@ -252,16 +271,6 @@ Installation a faire sur la machine MAAS
 Mettre à jour vers la version edge
 
 `sudo snap refresh openstackclients --edge`
-
-source openrc
-
-Récupération des identifiants
-
-env | grep OS_
-
-juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
-
-http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
 
 ## Configuration d'Octavia
 
@@ -310,22 +319,13 @@ Configurer les ressources du cloud openstack  avec octavia
 
 `juju run-action --wait octavia/0 configure-resources`
 
-# A faire
+## Déployer l'image Amphora
+
+juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
+
+## Lister les images dans Openstack
 
 ```
-************* AVOIR LES INFOS DU DASHBOARD OPENSATCK  ***************
-
-juju status openstack-dashboard
-source ~/openstack-base1/openrc
-echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"
-http:IP/horizon
-juju ssh openstack-dashboard/0
-
-####### openstack image list
-
-During deployment the Juju glance-simplestreams charm should have added a few default disk images in addition to the Amphora image used by Octavia.
-To verify that these images were created run the following;
-
 $openstack image list
 
 +--------------------------------------+-----------------------------------------------------------------+--------+
@@ -335,53 +335,54 @@ $openstack image list
 | 2fac2e9b-995b-441a-b268-f928e924df8e | auto-sync/ubuntu-bionic-18.04-amd64-server-20200519.1-disk1.img | active |
 | c648d2e4-d093-4d98-a636-81407e52eba3 | auto-sync/ubuntu-trusty-14.04-amd64-server-20191107-disk1.img   | active |
 | a9ede5d1-612b-4894-9270-c49ebe8dcd43 | auto-sync/ubuntu-xenial-16.04-amd64-server-20200522-disk1.img   | active |
-               
+```               
 
-############### Ajouter Image #################
+## Ajout d'images pour Openstack
 
+Voici quelques exemples :
+
+Ubuntu 20.04
+```
 curl https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64.img | \
     openstack image create --public --container-format=bare \
         --disk-format=qcow2 focal
+```
 
+Ubuntu 18.04
+```
 curl https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img | \
     openstack image create --public --container-format=bare \
         --disk-format=qcow2 bionic
+```
 
+CentOS 7
+```
 curl http://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2 | \
     openstack image create --public --container-format=bare \
        --disk-format=qcow2 centos7
+```
 
+Fedora 32
+```
 curl https://fr2.rpmfind.net/linux/fedora/linux/releases/32/Cloud/x86_64/images/Fedora-Cloud-Base-32-1.6.x86_64.qcow2 | \
     openstack image create --public --container-format=bare \
     --disk-format=qcow2 fedora32
-        
-Pour verifier :
+```
 
-$openstack image list
+Ajout et configuration des gabarits (Flavors) 
 
-On verra bionic,  focal,  centos7 et fedora32 en plus
-
---------------------------------------+-----------------------------------------------------------------+--------+
-| ID                                   | Name                                                            | Status |
-+--------------------------------------+-----------------------------------------------------------------+--------+
-| ec09b0e4-cd63-4c9f-87c2-3faadfa9d21e | amphora-haproxy-x86_64-ubuntu-18.04-20200519.1                  | active |
-| 2fac2e9b-995b-441a-b268-f928e924df8e | auto-sync/ubuntu-bionic-18.04-amd64-server-20200519.1-disk1.img | active |
-| c648d2e4-d093-4d98-a636-81407e52eba3 | auto-sync/ubuntu-trusty-14.04-amd64-server-20191107-disk1.img   | active |
-| a9ede5d1-612b-4894-9270-c49ebe8dcd43 | auto-sync/ubuntu-xenial-16.04-amd64-server-20200522-disk1.img   | active |
-| b3ddeeef-c04e-4b69-80cc-5061fd6bffbc | bionic                                                          | active |
-| 2a34d0ae-1005-4f55-b882-5188f6a4079f | centos7                                                         | active |
-| 6828c8fd-f7f4-4f10-87ed-504ac2ab9ea6 | fedora32                                                        | active |
-| 03462a00-75c6-489d-a0a5-236e0e7127e6 | focal                                                           | active |
-+--------------------------------------+-----------------------------------------------------------------+--------+
-
-############## Add Flavors #############
-
+```
 openstack flavor create --ram 1024 --disk 10 m1.small
 
 openstack flavor create --vcpus 2 --ram 2048 --disk 20 m1.medium
 
 openstack flavor create --vcpus 4 --ram 4096 --disk 40 m1.large
 
+```
+
+Lister les gabarits
+
+```
 openstack flavor list
 
 --------------------------------------+-----------+------+------+-----------+-------+-----------+
@@ -391,40 +392,37 @@ openstack flavor list
 | ac14575f-d24c-461e-a910-995c19a49d30 | m1.medium | 2048 |   20 |         0 |     2 | True      |
 | e55541f7-9a82-4dec-ae06-84517c620327 | m1.large  | 4096 |   40 |         0 |     4 | True      |
 +--------------------------------------+-----------+------+------+-----------+-------+-----------+
+```
+## Configuration du réseau
 
+Création de deux réseaux : un externe et un autre interne
 
-############# Add Networks and Subnets ################
+Création du réseau externe
 
-**** Créer deux réseaux : un externe et un autre interne
-
+```
 $openstack network create ext_net --share --external --provider-network-type flat --provider-physical-network physnet1
-
-$openstack subnet create ext_subnet --no-dhcp --allocation-pool start=192.168.10.101,end=192.168.10.254 \
-    --subnet-range 192.168.10.0/24 --gateway 192.168.10.1 --dns-nameserver 192.168.10.1 --network ext_net
    
 $openstack subnet create ext_subnet --no-dhcp --allocation-pool start=192.168.1.101,end=192.168.1.254 \
     --subnet-range 192.168.1.0/24 --gateway 192.168.1.254 --dns-nameserver 192.168.1.254 --network ext_net
-    
+```
 
-**** Créer le réseau interne
+Création du réseau interne
 
+```
 $openstack network create int_net
 
 $openstack subnet create int_subnet --allocation-pool start=10.0.0.11,end=10.0.0.254 \
     --subnet-range 10.0.0.0/24 --gateway 10.0.0.1 --dns-nameserver 192.168.10.1 --network int_net
+```
 
+Lister les réseaux
+
+```
 $openstack network list
 
 $openstack subnet list
+```
 
-openstack network create --help
-
-############## Add a Router ###################
-
-
-
-
-        
 ##############  SCALLING :  ##################      
 ********* To horizontally scale Nova Compute:
 
@@ -445,13 +443,6 @@ juju add-unit -n50 ceph-osd # add 50 more units
 
 juju add-unit --to <machine-id-of-compute-service> ceph-osd
 
-
-
-
-
-
-******* Déployer l'image AMPHORA :
-juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
 
 
 *** octavia error :
