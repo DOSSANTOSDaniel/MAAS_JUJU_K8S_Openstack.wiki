@@ -322,7 +322,9 @@ Configurer les ressources du cloud openstack  avec octavia
 
 ## Déployer l'image Amphora
 
-juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image
+
+`juju run-action --wait octavia-diskimage-retrofit/leader retrofit-image`
+
 
 ## Lister les images dans Openstack
 
