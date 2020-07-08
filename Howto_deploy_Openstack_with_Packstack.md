@@ -1,5 +1,7 @@
 # Déploiement d’OpenStack sur une seule machine avec Packstack
 
+_Procédure créé en suivant cette procédure : https://www.linuxtechi.com/install-openstack-centos-8-with-packstack/_
+
 Packstack permet de déployer Openstack en utilisant des modules Puppet.
 
 |Outils|Versions|
@@ -132,7 +134,7 @@ Accéder au dashboard Horizon
 
 > http://192.168.0.31/dashboard
 
-Utiliser les identifiants spécifiés dans le fichier /root/openstack-answer.txt
+Utiliser les identifiants spécifiés dans le fichier keystonerc_admin
 
 ## Lancement d'une instance
 
@@ -140,8 +142,41 @@ Configuration du réseau : création d'un réseau externe
 
 `source ~/keystonerc_admin`
 
-En peut observer que notre prompte a changer en
+En peut observer que notre prompte a changer `[root@openstack ~(keystone_admin)]#`
 
 `neutron net-create external_network --provider:network_type flat --provider:physical_network extnet --router:external`
 
-Configuration du réseau : création d'un réseau interne
+Maintenant on va ajouter un sous-réseau flat sur le réseau externe
+
+`neutron subnet-create --name public_subnet --enable_dhcp=True --allocation-pool=start=192.168.0.210,end=192.168.0.230 --gateway=192.168.0.1 external_network 192.168.0.0/24`
+
+Création d'un routeur et configuration de la gateway vers l'extérieur
+
+```
+neutron router-create dev-router
+neutron router-gateway-set dev-router external_network
+```
+
+Création du réseau interne et configuration d'un sous réseau
+
+```
+neutron net-create pvt_net
+
+neutron subnet-create --name pvt_subnet pvt_net 10.10.1.0/24
+```
+
+Connecter l'interface de pvt_net au router dev_router
+
+`neutron router-interface-add dev-router  pvt_subnet`
+
+Téléchargement de l'image Cirros puis l'integrer a glance
+
+```
+curl -L -O http://download.cirros-cloud.net/0.5.1/cirros-0.5.1-x86_64-disk.img
+
+openstack image create --disk-format qcow2 --container-format bare --public --file cirros-0.5.1-x86_64-disk.img  cirros
+```
+
+Mettre à jour le groupe de sécurité par défaut
+
+Ajouter la règle d'entrée icmp et ssh
