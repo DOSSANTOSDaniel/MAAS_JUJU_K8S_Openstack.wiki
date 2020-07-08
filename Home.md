@@ -39,6 +39,7 @@ Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.l
     * [Openstack_commands](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Openstack_commands_24)
 
 * **06_07_2020**
+    * [Howto_deploy_Openstack_with_Packstack](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_with_Packstack)
 
 * **Rendu final des procédures**
     * [Howto_install_MAAS_JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_install_MAAS_JUJU)
