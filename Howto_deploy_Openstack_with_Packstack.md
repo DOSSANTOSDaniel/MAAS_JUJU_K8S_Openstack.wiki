@@ -4,12 +4,23 @@ _Procédure créé en suivant cette procédure : https://www.linuxtechi.com/inst
 
 Packstack permet de déployer Openstack en utilisant des modules Puppet.
 
-|Outils|Versions|Liens|
-|:---|:---|:---|
-|CentOS|8.2.2004-x86_64-minimal|[CentOS 8.2](http://miroir.univ-paris13.fr/centos/8.2.2004/isos/x86_64/CentOS-8.2.2004-x86_64-minimal.iso)|
-|Openstack-packstack|16|[Packstack](https://wiki.openstack.org/wiki/Packstack)|
-|Openstack|Ussuri|[Openstack](https://www.openstack.org/software/ussuri/)|
-|Cirros|0.5.1|[Cirros](http://download.cirros-cloud.net/0.5.1/)|
+|Outils|Versions|
+|:---|:---|
+|CentOS|8.2.2004-x86_64-minimal|
+|Openstack-packstack|16|
+|Openstack|Ussuri|
+|Cirros|0.5.1|
+
+_Liens utiles_
+|Description|Liens|
+|:---|:---|
+|Documentation de Packstack|[https://github.com/redhat-openstack/packstack/blob/master/docs/packstack.rst](https://github.com/redhat-openstack/packstack/blob/master/docs/packstack.rst)|
+|Image ISO de CentOS 8|[http://miroir.univ-paris13.fr/centos/8.2.2004/isos/x86_64/CentOS-8.2.2004-x86_64-minimal.iso](http://miroir.univ-paris13.fr/centos/8.2.2004/isos/x86_64/CentOS-8.2.2004-x86_64-minimal.iso)|
+|Documentation d'Openstack|[https://wiki.openstack.org/wiki/Get_OpenStack](https://wiki.openstack.org/wiki/Get_OpenStack)|
+|Image en .img de Cirros|[http://download.cirros-cloud.net/0.5.1/](http://download.cirros-cloud.net/0.5.1/)|
+|GitHub du projet Cirros|[https://github.com/cirros-dev/cirros](https://github.com/cirros-dev/cirros)|
+|Tutoriel d'installaton de Packstack|[https://www.linuxtechi.com/install-openstack-centos-8-with-packstack/](https://www.linuxtechi.com/install-openstack-centos-8-with-packstack/)|
+
 
 Cette installation est à but éducatif, il ne faut pas utiliser cette configuration en production.
 
