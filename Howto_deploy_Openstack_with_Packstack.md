@@ -77,21 +77,21 @@ systemctl enable network
 systemctl start network
 ```
 
-Activation du dépôt Openstack et installation de packstack
+Activation du dépôt Openstack et installation des outils Packstack
 
 ```
 dnf config-manager --enable PowerTools
 dnf install -y centos-release-openstack-ussuri
 ```
 
-Mise à jour
+Mise à jour et reboot
 
 ```
 dnf upgrade -y
 reboot
 ```
 
-Après le démarrage de la machine
+Après le démarrage de la machine, installation de Packstack
 
 ```
 dnf install -y openstack-packstack
@@ -124,21 +124,39 @@ sed -ir -e "s/CONFIG_KEYSTONE_ADMIN_PW=[[:digit:]]/CONFIG_KEYSTONE_ADMIN_PW=digi
 sed -ir -e "s/CONFIG_NEUTRON_OVN_BRIDGE_IFACES=/CONFIG_NEUTRON_OVN_BRIDGE_IFACES=br-ex:enp0s3/g" /root/openstack-answer.txt
 ```
 
-Initialiser le déploiement
+Initialiser le déploiement d'Openstack
 
 `packstack --answer-file /root/openstack-answer.txt`
 
 Attendre 20 à 30 minutes selon les ressources de votre machine.
 
-Accéder au dashboard Horizon
+![déploiement](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_3.png)
 
-> http://192.168.0.31/dashboard
+L'installation est terminée
 
-Utiliser les identifiants spécifiés dans le fichier keystonerc_admin
+## Accéder au dashboard Horizon
+
+Tout d'abord on récupère les identifiants de connection spécifiés dans le fichier keystonerc_admin
+
+`cat keystonerc_admin`
+
+![keystone_admin](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_1.png)
+
+Lien de connexion
+
+  > http://192.168.0.31/dashboard
+
+![login](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_2.png)
+
+Identifier vous pour vous connecter
+
+![dashboard](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_4.png)
+
+Voici le dashboard
 
 ## Lancement d'une instance
 
-Configuration du réseau : création d'un réseau externe
+Création d'un réseau externe
 
 `source ~/keystonerc_admin`
 
@@ -150,7 +168,7 @@ Maintenant on va ajouter un sous-réseau flat sur le réseau externe
 
 `neutron subnet-create --name public_subnet --enable_dhcp=True --allocation-pool=start=192.168.0.210,end=192.168.0.230 --gateway=192.168.0.1 external_network 192.168.0.0/24`
 
-Création d'un routeur et configuration de la gateway vers l'extérieur
+Création d'un router et configuration de la gateway vers l'extérieur
 
 ```
 neutron router-create dev-router
@@ -169,6 +187,12 @@ Connecter l'interface de pvt_net au router dev_router
 
 `neutron router-interface-add dev-router  pvt_subnet`
 
+Vérification de la topologie réseau sur le dashboard
+
+![Network](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_6.png)
+
+![Network2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_7.png)
+
 Téléchargement de l'image Cirros puis l'integrer a glance
 
 ```
@@ -177,6 +201,40 @@ curl -L -O http://download.cirros-cloud.net/0.5.1/cirros-0.5.1-x86_64-disk.img
 openstack image create --disk-format qcow2 --container-format bare --public --file cirros-0.5.1-x86_64-disk.img  cirros
 ```
 
+Vérification de l'intégration de l'image de cirros sur le dashboard
+
+![Cirros](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_5.png)
+
 Mettre à jour le groupe de sécurité par défaut
 
-Ajouter la règle d'entrée icmp et ssh
+Ajouter les règles d'entrée ICMP et SSH pour permettre le Ping et les connexions SSH
+
+![rules](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_0.png)
+
+On peut maintenant initier une instance, cliquez sur l'onglet Compute, puis choisissez l'option Instances et cliquez sur "Lancer l'instance"
+
+![instance1](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_1.png)
+
+![instance2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_2.png)
+
+![instance3](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_3.png)
+
+![instance4](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_4.png)
+
+![instance5](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_5.png)
+
+![instance6](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_6.png)
+
+![instance7](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_7.png)
+
+![instance8](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_8.png)
+
+
+
+![ip](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_0.png)
+
+![ip1](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_1.png)
+
+![ip2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_2.png)
+
+![ip3](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_3.png)
