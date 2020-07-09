@@ -1,7 +1,5 @@
 # Déploiement d’OpenStack sur une seule machine avec Packstack
 
-_Procédure créé en suivant cette procédure : https://www.linuxtechi.com/install-openstack-centos-8-with-packstack/_
-
 Packstack permet de déployer Openstack en utilisant des modules Puppet.
 
 |Outils|Versions|
