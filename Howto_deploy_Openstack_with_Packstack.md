@@ -6,17 +6,18 @@ Ce TP permet l'installation d'Openstack sur une machine virtuelle à l'aide de P
 
 Ressources conseilles pour la machine physique :
 
-> 4 coeurs
-> 16GO de RAM
+* 4 coeurs
+* 16GO de RAM
 
 Configuration de la machine virtuelle :
 
-> 2 coeurs
-> 8GO de RAM
-> 40GO de disque
+* 2 coeurs
+* 8GO de RAM
+* 40GO de disque
 
 Informations réseau :
 
+|||
 |:---|:---|
 |Réseau externe|192.168.0.0/24|
 |Réseau interne|10.10.1.0/24|
