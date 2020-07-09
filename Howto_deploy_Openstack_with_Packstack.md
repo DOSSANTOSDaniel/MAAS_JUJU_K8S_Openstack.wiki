@@ -219,29 +219,58 @@ On peut maintenant initier une instance, cliquez sur l'onglet Compute, puis choi
 
 ça commence ici!
 
+Insérer un nom pour l'instance dans cet exemple "super_vm" puis cliquer sur suivant.
 
 ![instance1](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_1.png)
 
+
+A "création de volume" répondre non, sélectionner l'image Cirros puis appuyer sur suivant.
+
 ![instance2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_2.png)
+
+
+Choisir un gabarit puis cliquer sur suivant.
 
 ![instance3](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_3.png)
 
+
+Ici on attache le réseau interne à l'instance puis on clique sur "lancer instance".
+
 ![instance4](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_4.png)
+
+
+On peut observer que l'instance viens de récupérer une adresse IP appartenant au réseau interne.
 
 ![instance5](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_5.png)
 
 ![instance6](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_6.png)
 
+
+Ajout d'une adresse IP flottante.
+
 ![instance7](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_7.png)
+
+
+Cliquer sur le bouton +.
 
 ![instance8](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_8.png)
 
 
+Valider en appuyant sur "Allocation d'IP".
 
 ![ip](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_0.png)
 
+
+On peut observer que l'instance viens de récupérer un nouvelle adresse IP, pour finir on clique sur "Associer".
+
 ![ip1](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_1.png)
 
+
+On peut voir que l'instance est "running" et quelle est connectée au réseau.
+
 ![ip2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_2.png)
+
+
+On va maintenant se connecter en SSH sur l'instance Cirros pour vérifier son fonctionnement et lancer quelques commandes.
 
 ![ip3](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_3/packstack_2_3.png)
