@@ -39,8 +39,6 @@ Récupérer l'ip de vault
 
 `ip a`
 
-
-
 Déceler les clés
 
 ```
@@ -101,7 +99,7 @@ existing unseal keys shares. See "vault operator rekey" for more information.
 
 Bien sauvegarder les différentes clés
 
-Déceler les certificats pour les 3
+Déceler les 3 certificats
 
 ```
 ubuntu@juju-992de7-0-lxd-6:~$ vault operator unseal jOiiYt5L8DK8BK2q9zK8kLdAeMI8OTSwXQhVj8CRnUdj
@@ -235,9 +233,11 @@ Récupération des identifiants du Dashboard Horizon
 
 `echo -e "Domain: $OS_USER_DOMAIN_NAME\nUser Name: $OS_USERNAME\nPassword: $OS_PASSWORD"`
 
+
 Connection sur l'interface web
 
 ![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Openstack/Openstack_web.png)
+
 
 ## Installation du client Openstack
 
@@ -255,49 +255,3 @@ Maintenant on peut utiliser le client openstack
 Exemple
 
 `openstack service list`
-
-# A faire
-
-```
-########## VAULT  BLOCKED Unit is sealed ##############
-La procédure sur Unlease
-
-Sur VAULT/0
-
-journalctl -u vault
-
-l'ip de vault/0 :
-juju status --format=yaml vault | grep public-address | awk '{print $2}'
-192.168.1.3
-
-****Sur lxd vault/0 :
-export VAULT_ADDR="https://192.168.1.57:8200"
-exit
-******** Sur openstack-base1
-vault operator unseal bdQ6l2RVV+QiflzTayjwxfEpG8Qjc7gUd/YReBb1ifSk
-vault operator unseal XZa5KpFXQ2YJB3MD/3tSnwG9Czh93ac2C8IIBITALSEX
-vault operator unseal vOCTVfiC3g9EUg1gJDePQ4uSkkIdwrwYwtRT7igoBbXp
-juju run-action --wait vault/leader authorize-charm token=s.zWv7Uv635wULGpbfljlWJLe8
-juju status
-
-
-**** On voit vault "activated" .
-juju ssh vault/0 /snap/bin/vault status
-
-sur openstack-base1 :
-
-juju run-action --wait vault/0 pause
-
-################################################################################
-Récupération des identifiants
-
-env | grep OS_
-
-juju status openstack-dashboard/0* | grep Container | awk '{print $3}'
-
-http://<dashboard ip>/horizon ( Récupérer les Identifiants de : env | grep OS_
-
-####################################################################################
-
-```
-

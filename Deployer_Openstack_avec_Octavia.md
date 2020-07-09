@@ -1,4 +1,4 @@
-# Déployer Openstack Octavia
+# Déployer Openstack avec le module loadbalancer Octavia
 
 ## Dépploiement des models
 
@@ -28,7 +28,7 @@ Modifier le fichier
 
 `vim  loadbalancer-octavia.yaml`
 
-Ajouter  ce bout de code après trunk 
+Ajouter ce bout de code après trunk 
 
 ```
 options:
@@ -425,35 +425,3 @@ $openstack network list
 
 $openstack subnet list
 ```
-
-A faire
-```
-##############  SCALLING :  ##################      
-********* To horizontally scale Nova Compute:
-
- juju add-unit nova-compute # Add one more unit
-juju add-unit -n5 nova-compute # Add 5 more units
-
-******** To horizontally scale Neutron Gateway:
-juju add-unit neutron-gateway # Add one more unit
-juju add-unit -n2 neutron-gateway # Add 2 more unit
-
-************** To horizontally scale Ceph:
-
-juju add-unit ceph-osd # Add one more unit
-juju add-unit -n50 ceph-osd # add 50 more units
-
-
-************* Ceph can be scaled alongside Nova Compute or Neutron Gateway by adding units using the --to option:
-
-juju add-unit --to <machine-id-of-compute-service> ceph-osd
-
-
-
-*** octavia error :
-
-$juju resolved   octavia/0
-
-```
-
-

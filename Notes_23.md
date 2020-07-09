@@ -37,13 +37,3 @@ Le cloud hybride c'est la combinaison d'un cloud public et un cloud privé sur p
 Il faut obligatoirement une deuxième carte réseau pour pouvoir déployer Openstack
 
 Load balancer sur Openstack -----> Octavia
-
-# A faire / a voir
-
-```
-object storage
-block storage
-Chaque image a son propre disque
-Vault
-```
-

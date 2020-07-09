@@ -2,7 +2,7 @@
 
 Démarrage de JUJU controller sur MAAS.
 
-Affiche les controllers de juju.
+Afficher les controllers de juju.
 
 `juju controllers`
 
@@ -34,7 +34,7 @@ Transfert du fichier de la machine kubernetes-master/0 vers la machine MAAS
 
 `juju scp kubernetes-master/0:config ~/.kube/config`
 
-Connection sur un marter du cluster Kubernetes
+Connection sur le master du cluster Kubernetes
 
 `juju ssh kubernetes-master/0`
 
@@ -56,7 +56,7 @@ Connexion sur la machine kubernetes-master/0
 
 `juju ssh kubernetes-master/0`
 
-Affiche le login pour se connecter
+Afficher le login pour se connecter
 
 `vim config`
 
@@ -66,7 +66,8 @@ Affiche le login pour se connecter
 `juju status`
 
 Connexion sur le dashboard de kubernetes
-https://192.168.1.207/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
+
+https://IP/api/v1/namespaces/kubernetes-dashboard/services/https:kubernetes-dashboard:/proxy/#/login
  **( Ip de kubeapi-load-balancer )**
 
 ![Login kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/blob/master/Images/K8S/K8S_dashboard.png)

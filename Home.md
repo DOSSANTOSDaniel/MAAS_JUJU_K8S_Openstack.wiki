@@ -2,45 +2,40 @@
 # Wiki TP
 Travaux pratiques supervisés par Mr Moula BADJI :link: [Linkedin](https://www.linkedin.com/in/moula-badji-8550b773)
 
-* **22_06_2020**
+## Notes de cours
 
-    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_22)
+  * [Notes_1](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_21)
+  * [Notes_2](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_22)
+  * [Notes_3](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_23)
+  * [Notes_4](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_24)
 
-    * [Notes_2](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_2_22)
+## Les procédures
 
-    * [Howto_deploy_Kubernetes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Kubernetes_22)
+* **MAAS, JUJU et KVM**
 
-    * [Howto_deploy_Openstack](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Openstack_22)
+  * [Installation de MAAS et JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Installation_de_MAAS_et_JUJU)
+  * [Utiliser KVM sur MAAS](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Utiliser_KVM_sur_MAAS)
 
-    * [Howto_remove_models](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_remove_model_22)
+* **Openstack**
 
-* **23_06_2020**
+  * [Déployer Openstack avec JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Openstack_avec_JUJU)
+  * [Déployer Openstack avec Octavia](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Openstack_avec_Octavia)
+  * [Déployer Openstack avec Packstack sur une machine](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Openstack_avec_Packstack_sur_une_machine)
+  * [Déployer Openstack avec Vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Openstack_avec_Vault)
 
-    * [Notes](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Notes_23)
+* **Kubernetes**
 
-    * [Howto_add_machine_with_JUJU](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_add_machine_with_JUJU_23)
+  * [Déployer Kubernetes avec JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Kubernetes_avec_JUJU)
 
-    * [Howto_deploy_Ceph](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Ceph_23)
+* **Landscape**
 
-    * [Howto_deploy_Landscape](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_deploy_Landscape_23)
+  * [Déployer Landscape avec JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_Landscape_avec_JUJU)
 
-    * [Howto_Scroll_inside_Screen](https://github.com/DOSSANTOSDaniel/Cours_22_06_2020/wiki/Howto_Scroll_inside_Screen_23)
+* **CEPH**
 
-    * [Howto_deploy_Openstack](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_23)
+  * [Déployer une baie de stockage ceph avec JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Déployer_une_baie_de_stockage_ceph_avec_JUJU)
 
-* **24_06_2020**
+* **Autre**
 
-    * [Notes](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Notes_24)
-
-    * [Howto_deploy_Openstack_Octavia](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_Octavia_24)
-
-    * [Howto_deploy_Openstack_Vault](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_Vault_24)
-
-    * [Openstack_commands](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Openstack_commands_24)
-
-* **06_07_2020**
-    * [Howto_deploy_Openstack_with_Packstack](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_deploy_Openstack_with_Packstack)
-
-* **Rendu final des procédures**
-    * [Howto_install_MAAS_JUJU](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_install_MAAS_JUJU)
-    * [Howto_connect_KVM_to_MAAS](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Howto_connect_KVM_to_MAAS)
+  * [Comment scroller dans un screen](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Comment_scroller_dans_un_screen)
+  * [Effacer un model](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/wiki/Effacer_un_model)

@@ -2,10 +2,6 @@
 
 Démarrage de JUJU controller sur MAAS.
 
-Affiche les controllers de juju.
-
-`juju controllers`
-
 Création d'un nouveau model
 
 `juju add-model openstack-base1`
@@ -21,6 +17,7 @@ Ajouter le bundle de Openstack
 `cd openstack-base1/`
 
 Modifier le nom de l'interface réseau sur le fichier bundle.yaml
+Ici c'est la deuxième interface réseau de la machine MAAS
 
 `vim bundle.yaml`
 
@@ -33,3 +30,7 @@ Afficher l'avancement du déploiement
 `juju status`
 
 `watch -cd -n 1 juju status --color`
+
+Connection sur l'interface web
+
+![Openstack_web](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Openstack/Openstack_web.png)
