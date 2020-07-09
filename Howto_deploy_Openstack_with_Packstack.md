@@ -4,11 +4,12 @@ _Procédure créé en suivant cette procédure : https://www.linuxtechi.com/inst
 
 Packstack permet de déployer Openstack en utilisant des modules Puppet.
 
-|Outils|Versions|
-|:---|:---|
-|CentOS (VM)|8.2.2004-x86_64-minimal|
-|Packstack||
-|Openstack|Ussuri|
+|Outils|Versions|Liens|
+|:---|:---|:---|
+|CentOS|8.2.2004-x86_64-minimal|[CentOS 8.2](http://miroir.univ-paris13.fr/centos/8.2.2004/isos/x86_64/CentOS-8.2.2004-x86_64-minimal.iso)|
+|Openstack-packstack|16|[Packstack](https://wiki.openstack.org/wiki/Packstack)|
+|Openstack|Ussuri|[Openstack](https://www.openstack.org/software/ussuri/)|
+|Cirros|0.5.1|[Cirros](http://download.cirros-cloud.net/0.5.1/)|
 
 Cette installation est à but éducatif, il ne faut pas utiliser cette configuration en production.
 
@@ -191,9 +192,11 @@ Vérification de la topologie réseau sur le dashboard
 
 ![Network](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_6.png)
 
+Graphique du réseau
+
 ![Network2](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_1/packstack_0_7.png)
 
-Téléchargement de l'image Cirros puis l'integrer a glance
+Téléchargement de l'image Cirros et integration de cette image dans glance
 
 ```
 curl -L -O http://download.cirros-cloud.net/0.5.1/cirros-0.5.1-x86_64-disk.img
@@ -212,6 +215,10 @@ Ajouter les règles d'entrée ICMP et SSH pour permettre le Ping et les connexio
 ![rules](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_0.png)
 
 On peut maintenant initier une instance, cliquez sur l'onglet Compute, puis choisissez l'option Instances et cliquez sur "Lancer l'instance"
+
+
+ça commence ici!
+
 
 ![instance1](https://github.com/DOSSANTOSDaniel/MAAS_JUJU_K8S_Openstack/blob/master/Images/Packstack/Phase_2/packstack_1_1.png)
 
